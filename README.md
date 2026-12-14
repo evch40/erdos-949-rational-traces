@@ -3,13 +3,21 @@
 **Evyavan Choudhary**  
 Electrical Engineering, Georgia Institute of Technology · 14 December 2026
 
+## Abstract
+
+We characterize the finite patterns that recur in a counterexample to the avoidance assertion of [Erdős Problem 949](https://www.erdosproblems.com/949). Starting from ZFC with GCH, we construct a forcing extension with $\mathfrak c=\aleph_{\omega_1}$ and a symmetric sum-free set $S\subseteq\mathbb R$ admitting no continuum-sized avoiding set. A nonempty finite set $T$ has $\mathfrak c$ translates in $S$ if and only if $(P-P)\cap S=\varnothing$, where $P$ is the rational convex hull of $T$.
+
+The criterion follows from a realization theorem for rationally convex semilinear traces. We derive the corresponding dyadic criterion for Neroli’s earlier construction and distinguish the two by the pattern $\lbrace 0,3t\rbrace$ with $t\in S$. A separate construction retains the rational criterion while meeting each coset of every finitely generated additive subgroup in only finitely many points.
+
+The companion Lean proof gives a structural alternative for every sum-free set $S\subseteq\mathbb R$. If no continuum-sized set avoids $S$, there is a subfield $H\subseteq\mathbb R$ of size less than $\mathfrak c$ such that every coset of $H$ contains a direction $d$ for which $S\cap(-S)$ contains $\mathfrak c$ translates of the dyadic segment from $0$ to $d$.
+
 [Paper (PDF, 27 pages)](paper/Rational-Traces.pdf) · [LaTeX source](paper/typeset.tex) · [Lean theorem](lean/Solution.lean#L2718) · [Reproduction](#reproduction)
 
 ## The problem
 
 Let $S\subseteq\mathbb R$ be **sum-free**, meaning $S\cap(S+S)=\varnothing$. A set $A$ **avoids** $S$ if neither its elements nor the sums of two of its elements belong to $S$. Equal summands are allowed: in particular, $2a$ must miss $S$ for every $a\in A$.
 
-[Erdős Problem 949](https://www.erdosproblems.com/949) asks whether every such $S$ admits an avoiding set of cardinality $\mathfrak c=2^{\aleph_0}$. The paper studies the geometry of a counterexample: **which finite patterns occur inside it on continuum many translates?**
+[Erdős Problem 949](https://www.erdosproblems.com/949) asks whether every such $S$ admits an avoiding set of cardinality $\mathfrak c=2^{\aleph_0}$.
 
 ## Results of the paper
 
@@ -31,9 +39,9 @@ Every such trace is semilinear, meaning it is a finite union of regions defined 
 
 ## Comparison with prior work
 
-[Ziyu Neroli’s earlier preprint](https://doi.org/10.5281/zenodo.25158089) gives a symmetric counterexample at the same continuum and the relative independence of the original question (Theorem 6.1 and Corollary 8.1; see the [earlier public record](https://github.com/Nero-17/Our-Erdos-Problems/commit/f5f16aa3ac7ed154c27c0c542c4026081a50e031)). We developed the rational construction independently, before learning of that preprint. The comparison came afterwards. The positive result for a regular continuum is due to [Dominik-O22](https://github.com/Dominik-O22/erdos949-regular/blob/5af72c59bdfd7ffc9d4456bb90699fb93e0ef9c6/docs/zfc.md). We claim no priority for independence.
+[Ziyu Neroli’s earlier preprint](https://doi.org/10.5281/zenodo.25158089) gives a symmetric counterexample at the same continuum and the relative independence of the original question (Theorem 6.1 and Corollary 8.1; see the [earlier public record](https://github.com/Nero-17/Our-Erdos-Problems/commit/f5f16aa3ac7ed154c27c0c542c4026081a50e031)). We developed the rational construction independently before learning of that preprint. The affirmative result for a regular continuum is due to [Dominik-O22](https://github.com/Dominik-O22/erdos949-regular/blob/5af72c59bdfd7ffc9d4456bb90699fb93e0ef9c6/docs/zfc.md). The contribution here concerns the geometry of the counterexamples.
 
-**[What the rational condition adds (Proposition C)](paper/Rational-Traces.pdf#page=23).** Consider $T=\{0,3t\}$ with $t\in S$. Its rational convex hull contains $t$, since $t$ is one third of the way from $0$ to $3t$. So $t\in P-P$, and Corollary B rules out continuum many translates of this pair inside $S$.
+**[Separation of the rational and dyadic criteria (Proposition C)](paper/Rational-Traces.pdf#page=23).** Consider $T=\{0,3t\}$ with $t\in S$. Its rational convex hull contains $t$, since $t$ is one third of the way from $0$ to $3t$. So $t\in P-P$, and Corollary B rules out continuum many translates of this pair inside $S$.
 
 For Neroli’s particular generic set, the corresponding criterion uses dyadic coefficients. The paper shows that continuum many choices of $t$ in that set admit continuum many translates of the pair. The distinction is a concrete restriction on the patterns in these particular sets, not a stronger independence theorem.
 
