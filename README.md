@@ -54,7 +54,7 @@ z+td\in S\cap(-S)
 
 For each direction the same starting points work at every dyadic depth. Under failure of avoidance, the proof first obtains many pairs of endpoints in the symmetric part of $S$, then controls the missing midpoints simultaneously. See the [detailed proof outline](https://github.com/evch40/dyadic-directions-lean/tree/6cb545a5af5f1d87d0286bc328972a99544c1ac8#proof-outline-keyed-to-solutionlean) and [source and attribution record](lean/formalization.yaml).
 
-**Verification boundary.** The Lean package proves this alternative, not the forcing construction, the trace theorems or relative independence. The paper’s mathematical arguments underwent internal checks, not external peer review. The [full mechanical preflight](https://github.com/evch40/dyadic-directions-lean/actions/runs/49207739841) passed for the [original Lean snapshot](https://github.com/evch40/dyadic-directions-lean/tree/6cb545a5af5f1d87d0286bc328972a99544c1ac8). That check does not constitute registry acceptance or a priority award.
+**Verification boundary.** The Lean package proves this alternative, not the forcing construction, the trace theorems or relative independence. The [full mechanical preflight](https://github.com/evch40/dyadic-directions-lean/actions/runs/49207739841) passed for the [original Lean snapshot](https://github.com/evch40/dyadic-directions-lean/tree/6cb545a5af5f1d87d0286bc328972a99544c1ac8). That check does not constitute registry acceptance or a priority award.
 
 ## Reproduction
 
@@ -85,6 +85,6 @@ printf '%s\n' 'import Solution' '#print axioms E949.avoidance_or_dyadic_cover' |
 
 ## Acknowledgments and license
 
-ChatGPT (GPT-6.3 Astra) was used in the development of this research. The paper and the Lean metadata describe its use. The work also draws on [C. Davis and OpenAI Codex’s research discussion](https://github.com/1337isnot1337/solved-conjectures/issues/950). The [formalization record](lean/formalization.yaml) gives the individual sources, including the prior results attributed to Cinna Davis and GPT-6.2 Astra.
+ChatGPT was used in the development of this paper. The work also draws on [C. Davis and OpenAI Codex’s research discussion](https://github.com/1337isnot1337/solved-conjectures/issues/950). The [formalization record](lean/formalization.yaml) gives the individual sources, including the prior results attributed to Cinna Davis and GPT-6.2 Astra.
 
 The files under [`lean/`](lean/) are unchanged from the [pinned source](https://github.com/evch40/dyadic-directions-lean/tree/6cb545a5af5f1d87d0286bc328972a99544c1ac8) and are distributed under the [Apache License 2.0](lean/LICENSE). That license applies only to the Lean package. No separate license is granted here for the paper or its LaTeX source.
