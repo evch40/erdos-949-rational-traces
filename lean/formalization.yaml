@@ -1,0 +1,170 @@
+version: "v0.4"
+project:
+  name: "A dyadic-direction alternative for sum-free sets of reals"
+  description: >-
+    For every sum-free set S of real numbers, either there is a continuum-sized
+    set A such that A and A+A both miss S, or there is a single subfield H of
+    cardinality less than the continuum such that each additive coset x+H
+    contains a direction d with the following property: continuum many starting
+    points z satisfy z+t d and -(z+t d) in S simultaneously for all dyadic
+    rational t in [0,1]. Equal summands are allowed. The theorem is a structural
+    alternative related to Erdős Problem 949, not an assertion that the first
+    branch always holds, a counterexample, or an independence theorem.
+  authors: ["Evyavan Choudhary"]
+  responsible_maintainers: ["Evyavan Choudhary"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["03E05", "03E10", "11B30"]
+
+sources:
+  - title: "Problems and results on combinatorial number theory III"
+    authors: ["Paul Erdős"]
+    type: "paper"
+    id: "https://www.renyi.hu/~p_erdos/1977-27.pdf#page=15"
+    location: "Number Theory Day, Lecture Notes in Mathematics 626 (1977), 43–72, §6, p. 57"
+    relationship: "background"
+    note: "The sum-free avoidance question. The additional direction-cover branch is not asserted in the original question."
+  - title: "Erdős Problem 949"
+    authors: ["Thomas F. Bloom"]
+    type: "other"
+    id: "https://www.erdosproblems.com/949"
+    relationship: "background"
+    note: "Problem number and current wording. The distinct Sidon variant is not the target."
+  - title: "Erdős 949: ZFC proofs of the regular case and of the singular-case criterion"
+    authors: ["Dominik-O22"]
+    type: "other"
+    id: "https://github.com/Dominik-O22/erdos949-regular/blob/5af72c59bdfd7ffc9d4456bb90699fb93e0ef9c6/docs/zfc.md"
+    location: "§2 (regular case); Lemma 3.5 and subsequent singular-cardinal arguments"
+    relationship: "independently-proves"
+    note: >-
+      The regular-continuum implication is reproved as an intermediate theorem
+      by a separate Lean argument. This is not a priority claim for that case.
+      The singular-cardinal methods also motivated the choice of estimates.
+    author_endorsement: "not-contacted"
+  - title: "The regular-cardinal case of Erdős problem 949 and related research notes"
+    authors: ["Cinna Davis", "GPT-6.2 Astra"]
+    type: "other"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/d4cdca6f6bc931bab1eb0ff5ad406ff65bf37253/research/bounty-continuation-2026-11-21/erdos949"
+    location: "regular-cardinal.md, singular-gluing.md, midpoint-profiles-and-rational-fibers.md"
+    relationship: "background"
+    note: >-
+      Related earlier accounts of the regular case, singular gluing and
+      reflection of the positive part. Reflection of the positive part
+      is not the symmetric intersection used in the direction-cover conclusion.
+  - title: "Erdős 949: sum-free avoidance, research notes"
+    authors: ["Cinna Davis", "GPT-6.2 Astra"]
+    type: "other"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/d4cdca6f6bc931bab1eb0ff5ad406ff65bf37253/research/erdos-949-sum-free-avoidance"
+    location: "SINGULAR-BLOCKS.md, SYMMETRIC-PART.md, MIDPOINT-DEFECTS.md, PAIR-DIFFERENCES.md §§4–5, GRID.md"
+    relationship: "adapts"
+    note: >-
+      Sources for ranked hitting, symmetric reflection, fixed-direction
+      midpoint defects, scale comparisons and bounded sections. Covering by
+      symmetric points is different from covering by the directions of
+      continuum many entire symmetric dyadic segments. The latter is the
+      conclusion in the second branch here.
+    author_endorsement: "not-contacted"
+  - title: "Repeated differences at a singular continuum"
+    authors: ["Cinna Davis", "GPT-6.2 Astra"]
+    type: "other"
+    id: "https://github.com/1337isnot1337/solved-conjectures/blob/41ef8c2e70b8465a9bf38cce8c6920c17c0c809c/research/erdos-949-sum-free-avoidance/RECURRENT-DIFFERENCES.md"
+    location: "Theorem 2"
+    relationship: "background"
+    note: >-
+      The cited result produces a recurrent endpoint core with abundance
+      conditions and dyadic interpolation in S. The compared theorem instead
+      concerns the distribution of directions over all additive cosets of
+      one small subfield, in the symmetric part of S. It does not claim the
+      entire recurrent-core conclusion.
+  - title: "A pair condition for sum-free complements"
+    authors: ["Ximing Wang"]
+    type: "paper"
+    id: "https://github.com/vexpaer/justsomepaper/blob/6f1b5f7f814c0b3181bce5336231bf2057806a68/papers/erdos-949-pair-conditioned/manuscript.tex"
+    relationship: "background"
+    note: "A related sufficient condition involving pair differences and midpoint defects; not an assumption here."
+  - title: "Erdos problem: Sum-free sets and the size of the continuum"
+    authors: ["Ziyu Neroli"]
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.25158089"
+    location: "Theorem 6.1, Theorem 7.3 and Corollary 8.1"
+    relationship: "background"
+    note: >-
+      Earlier public preprint claiming relative independence of the original
+      problem. The present disjunction neither assumes nor formalizes that
+      claim. We make no priority claim for the original question.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/949.lean#L40"
+    relationship: "other"
+    note: "Reference statement: the first branch matches its avoidance conclusion. Our theorem adds an alternative, and does not import or prove that declaration."
+  - id: "https://github.com/Dominik-O22/erdos949-regular/tree/5af72c59bdfd7ffc9d4456bb90699fb93e0ef9c6"
+    relationship: "independent"
+    note: "An earlier regular-case formalization. Its mathematical results were known; this repository gives a separate Lean implementation and does not import that development."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/180209"
+    relationship: "other"
+    note: "Solitude1312 supplied R3 and H1; the PR credits @jangsa for the earlier exceptional-midpoint observation. This is not a proof of R3.H3."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/237884"
+    relationship: "other"
+    note: "MBimrose's H2 credits Dominik-O22's regular-continuum formalization (28b5289) and adds the subspace restriction. It is not imported here."
+  - id: "https://github.com/OurGoldbachProofs/Our-Proof-Nero/tree/c1ab04a5faa7fb03c9980971342a0dcd84751a23"
+    relationship: "other"
+    note: "Neroli's associated Lean development concerns encoded relative consistency, not the compared structural alternative. No independent certification of that artifact is claimed here."
+
+status:
+  scope: >-
+    One unconditional disjunction about subsets of the real line. The
+    branches are not asserted to be mutually exclusive. No direction is
+    required to be nonzero in the zero coset. Outside the zero coset the
+    direction is automatically nonzero. The starting-point set can depend
+    on the chosen direction; within a direction the same witnesses work
+    at both signs and every dyadic depth. No interpolation at all rational
+    or real parameters is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "E949.avoidance_or_dyadic_cover"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI ChatGPT"
+      tool_setup: "Persistent research agents; public literature search, proof development and mathematical cross-checks."
+      prompting_notes: "The human project director chose the research objective, requested rigorous proofs, and directed the work on the precise Erdős question."
+    - method: "agent"
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI ChatGPT"
+      tool_setup: "Persistent agents implemented Lean proofs, compiled them with Mathlib and inspected dependencies on axioms."
+  notes: >-
+    Evyavan Choudhary directed the project, set the objectives and managed
+    the checkpoints. AI agents developed the mathematical arguments, wrote
+    the Lean code and explanatory drafts, investigated prior work, and
+    performed internal checks. The model identifier is the configured model,
+    not a claim about an undisclosed backend build. No claim of manual
+    line-by-line verification by the project director is made.
+
+fidelity:
+  divergences: >-
+    The original question asks for an avoiding set for every S. Here the
+    conclusion allows a second branch. The proof assumes neither regularity
+    of the continuum nor a forcing axiom. It proves neither unrestricted
+    avoidance nor its negation and makes no claim of relative consistency or
+    independence. The directional-cover conclusion is not identified with a
+    previous author's theorem. Historical novelty is not certified.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Internal research agents checked the mathematical scope and compared
+    prior work. The initial standalone project built on Lean 4.36.0 with
+    Mathlib at fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Local inspection of
+    axioms and matching fully elaborated type printouts is not a Comparator
+    run. No external peer review, independent kernel replay, editorial
+    endorsement or registration is asserted.

@@ -1,0 +1,757 @@
+% Compile twice with XeLaTeX. The AMS article class supplies amsthm.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[width=152mm,height=237mm,headheight=13pt,headsep=6mm,centering]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[no-math]{fontspec}
+\setmainfont[SmallCapsFont={Latin Modern Roman Caps}]{Latin Modern Roman}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+
+\hypersetup{pdftitle={Rational traces of sum-free sets at a singular continuum},
+  pdfauthor={Evyavan Choudhary},
+  pdfsubject={Erdős problem 949, finite configurations and rational convexity}}
+\title[Rational traces of sum-free sets]{Rational traces of sum-free sets\\at a singular continuum}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{14 December 2026}
+\keywords{Sum-free sets, forcing, singular continuum, affine traces, additive configurations}
+
+\makeatletter
+\renewcommand{\@settitle}{%
+  \begin{center}\large\bfseries\baselineskip=20pt
+  \uppercasenonmath\@title\@title\end{center}}
+\renewcommand{\@setauthors}{%
+  \vspace{4pt}\begin{center}\small\scshape\authors\par
+  \vspace{2pt}\footnotesize\normalfont\itshape
+  Electrical Engineering, Georgia Institute of Technology\end{center}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}%
+  \z@{.8\linespacing\@plus.3\linespacing}{.3\linespacing}%
+  {\normalfont\bfseries}}
+\makeatother
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\theHsubsection}{\arabic{section}.\arabic{subsection}}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{mainprop}[mainthm]{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\begin{document}
+\begin{abstract}
+We characterize the finite patterns that occur on continuum many translates inside certain sum-free sets with no continuum-sized avoiding set. Starting from GCH, we construct a forcing extension with \(\mathfrak c=\aleph_{\omega_1}\) and a symmetric example \(S\subseteq\mathbb R\) in which a finite set \(T\) has this property exactly when the difference set of its rational convex hull is disjoint from \(S\). The criterion follows from a realization theorem for rationally convex semilinear traces on finite-dimensional affine subspaces. We derive a dyadic analogue for Neroli's earlier construction and distinguish the two criteria with a two-point pattern. A separate bounded construction retains the rational criterion and meets every coset of every finitely generated additive subgroup in finitely many points.
+\end{abstract}
+\maketitle
+\vspace{-8pt}
+
+\section*{Introduction}
+
+In Erdős Problem~949~\cite{Erdos}, a set \(S\) of reals is \emph{sum-free} if \(S\cap (S+S)=\varnothing\). A set \(A\) \emph{avoids} \(S\) if \((A\cup(A+A))\cap S=\varnothing\). Both sumsets allow equal summands. Write \(\Phi\) for the assertion that every such \(S\) has an avoiding set of size \(\mathfrak c=2^{\aleph_0}\).
+
+A subset of a finite-dimensional rational vector space is \emph{semilinear} here if it is a finite union of sets defined by rational linear equalities and strict or weak inequalities. This definition is independent of the chosen rational basis. A set is \emph{rationally convex} if it contains the rational closed segment between every two of its points. In the following statements, ``continuum many distinct cosets with trace \(C\)'' means that there are continuum many pairwise distinct cosets, each with a representative \(x\) for which \((S-x)\cap W=C\). A change of representative merely translates the trace inside \(W\).
+
+\begin{mainthm}[Trace realization]\label{thm:trace}
+Over ZFC with GCH there is a set forcing extension with \(\mathfrak c=\aleph_{\omega_1}\) and a symmetric sum-free set \(S\subseteq\mathbb R\) admitting no avoiding set of size \(\mathfrak c\), such that for every finite-dimensional rational subspace \(W\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every affine trace on \(W\) is semilinear. Fewer than \(\mathfrak c\) cosets have nonconvex trace.
+\item
+  Every rationally convex semilinear \(C\subseteq W\) with \((C-C)\cap S=\varnothing\) occurs on \(\mathfrak c\) distinct cosets. This includes the empty trace and unbounded traces.
+\end{enumerate}
+\end{mainthm}
+
+\begin{maincor}[Finite configurations]\label{cor:pattern}
+For every nonempty finite \(T\subseteq\mathbb R\), writing \(P=\operatorname{conv}_{\mathbb Q}(T)\), we have
+\begin{equation}\label{eq:criterion}
+|\{x:x+T\subseteq S\}|=\mathfrak c
+\quad\Longleftrightarrow\quad
+(P-P)\cap S=\varnothing.
+\end{equation}
+
+\end{maincor}
+
+\begin{mainprop}[Dyadic comparison]\label{prop:dyadic}
+Let \(C_{\rm dy}(T)\) denote the convex hull with nonnegative dyadic coefficients, and write \(\kappa\) for the size of the prepared space in~\cite{Neroli}. The forcing of Neroli~\cite[Definition~4.4]{Neroli} gives
+\begin{equation}\label{eq:dyadic}
+|\{x:x+T\subseteq S\}|=\kappa
+\quad\Longleftrightarrow\quad
+(C_{\rm dy}(T)-C_{\rm dy}(T))\cap S=\varnothing
+\end{equation}
+ for every nonempty finite \(T\). It also forces that for \(\kappa\) linearly independent points \(t\in S\) and every odd integer \(m\ge3\), there are \(\kappa\) translates of \(\{0,mt\}\) in \(S\). The rational hull difference of this pair contains \(t\). Thus this generic set fails the rational version of the translate criterion.
+\end{mainprop}
+
+For example, if \(t\in S\) then fewer than \(\mathfrak c\) translates of \(\{0,3t\}\) lie in \(S\). In contrast, the particular generic construction in Neroli's paper gives continuum many \(t\in S\) with continuum many such translates. The distinction is between specified generic sets. It does not separate the ambient universes or preclude adapting the earlier proof.
+
+\begin{mainthm}[Bounded variant]\label{thm:bounded}
+A separate forcing over ZFC with GCH gives the same cardinal and avoidance conclusions and Corollary~\ref{cor:pattern}, with every finite-dimensional rational trace a finite union of rational polytopes. In that extension \(S\) meets every coset of every finitely generated additive subgroup of \(\mathbb R\) in finitely many points. The unbounded trace realization in Theorem~\ref{thm:trace} does not hold for this variant.
+\end{mainthm}
+
+\emph{Proof organization.} Part~\ref{part:I} prepares coordinate labels and proves the two-group selection lemma. Part~\ref{part:II} defines the final forcing and proves the finite amalgamation results needed to apply the selection lemma. Part~\ref{part:III} excludes every possible name for an avoiding set of size continuum. Part~\ref{part:IV} proves the trace theorem by an additional dense extension and compares it to the dyadic construction. Part~\ref{part:V} gives the prior regular-continuum argument for context. Section numbers in each part are local to that part.
+
+\subsection*{Comparison with prior work}
+Ziyu Neroli~\cite[Theorem~6.1 and Corollary~8.1]{Neroli} gave the symmetric countermodel at the same continuum and the relative independence of the original question. The positive regular-continuum theorem is due to Dominik-O22~\cite{Dominik}. We developed our construction independently before learning of Neroli's earlier preprint, dated 13 December 2026. Our comparison with that construction came afterwards. We claim no priority for the independence result.
+
+The geometric starting point is shared. Neroli's Definitions~4.1--4.2 and Lemma~4.3 in~\cite{Neroli} use a local midpoint test, a low tuple of offsets and a dangerous difference with a coefficient strictly between zero and one. The obstructions (P) and (H) of Lemma 4.6 are the two obstructions addressed here by (K1)--(K2). The choice between adjoining a single sum and a translated hull, the asymmetric cross-rank requirement in (5.1), the decomposition of mixed witnesses in \S5.1 and the two successive systems of disjoint petals in \S6 have counterparts in both constructions.
+
+The preservation tests differ. Neroli's Definition 4.4 requires admissibility after every finite sequence of two copying operations. Sections 5.2--5.3 track source labels, cliques and split points through these sequences. Here (K3)--(K6) test a single semilinear table using signed affine leaves, positive internal combinations, separate rank thresholds and a family of endpoint ratios closed under doubling. A fold need not preserve membership in the old set; what it preserves in the key case is a certificate with at least two different scales.
+
+The preparations differ too. The strong matrix itself supplies our varying-threshold estimate for finite blocks. It is combined with separate finite codes on equal-size rectangles. The construction uses standard set forcing, the forcing theorem, elementary submodels and the usual cardinal arithmetic under GCH. No large cardinal is assumed.
+
+\section{A preparatory forcing}\label{part:I}
+
+The approach to the matrix forcing is based on P.~Koszmider~\cite{Koszmider}, especially the semimorass and finite side-condition method. We give the details we need instead of assuming the matrix alone supplies any of the stronger variable-threshold assertions.
+
+\subsection{Finite codes on large rectangles}\label{sec:finite-codes-on-large-rectangles}
+
+Work over GCH, with \(\lambda=\aleph_{\omega_1}\) and regular cardinals \(\theta_i<\lambda\) (\(i<\omega_1\)) cofinal and strictly increasing, with \(\theta_i>((\sup_{h<i}\theta_h)+\aleph_1)^+\) (cardinal addition). In particular \(\theta_0>\aleph_2\); write \(\nu_i=\theta_i^+\). The level of \(\alpha<\lambda\) is the least \(i\) with \(\alpha<\theta_i\). All bounded unions of levels have size \(<\lambda\).
+
+Force with the full support product over \(i<\omega_1\) of the partial functions \[F_i:[\lambda]^2\longrightarrow [\theta_i]^{<\omega}\] with domain of size \(<\theta_i\) at coordinate \(i\), ordered by extension. It is \(\theta_0\)-closed in the sense of admitting lower bounds for decreasing sequences of length less than \(\theta_0\). Thus CH, \(\lambda^\omega=\lambda\), and \(\theta_i^\omega=\theta_i\) remain true once the cardinals are checked.
+
+Here are the chain-condition details. For each \(i\), force with the tail strictly above \(i\) first. It is \(\theta_{i+1}\)-closed, so adds no sequences of ordinals of length \(\le\nu_i\). Thus \(\theta_i^{<\theta_i}=\theta_i\) still holds there, and the initial segment through \(i\) is \(\nu_i\)-Knaster: a condition mentions \(<\theta_i\) indices in \(\lambda\) in that segment, so the generalized \(\Delta\)-system lemma followed by thinning to identical data on the root gives \(\nu_i\) pairwise compatible members of any family of that size. This preserves \(\nu_i\). For \(\theta_i\) itself take first the tail beginning at \(i\), then the segment strictly below \(i\). The latter uses \(\le\eta\) indices for \(\eta=\aleph_1+\sup_{h<i}\theta_h\) and is \(\eta^{++}\)-Knaster by the same argument with \((\eta^+)^{\eta}=\eta^+\) from GCH and closure. Since \(\theta_i\ge\eta^{++}\) this preserves \(\theta_i\). Consequently \(\lambda\) is still a cardinal and its cofinality is \(\omega_1\). In fact \(\lambda=\aleph_{\omega_1}\) still holds. The surviving infinite initial ordinals below \(\lambda\) form a subset of the ground-model sequence of order type \(\omega_1\), as a ground bijection to a smaller ordinal persists. The sequence of \(\theta_i\) supplies a surviving subsequence of order type \(\omega_1\). This argument does not require preservation of every cardinal in the gaps.
+
+In this extension, for every \(i\), finite \(W\subseteq\theta_i\) and family of \(\nu_i\) disjoint nonempty finite subsets of \(\lambda\), two members \(a,b\) satisfy
+\begin{equation*}\label{eq:F}
+ W\subseteq F_i(\alpha,\beta)\quad(\alpha\in a,\ \beta\in b). \tag{F}
+\end{equation*}
+ In the above factorization decide the members individually by conditions in the initial segment below a given forcing condition. Each index occurs in at most \(\theta_i\) decided members since their deciding conditions would otherwise violate the chain condition. Thin to pairwise disjoint ground sets. Include those sets in the supports for the \(\Delta\)-system argument, and ensure they miss the common root by discarding \(<\nu_i\) members. Choose two root-agreeing conditions and assign \(W\) on the previously unset cross pairs. This proves \eqref{eq:F} by density, also for families appearing only in the extension.
+
+Use
+\begin{equation}\label{eq:gamma}
+\Gamma(H)=H\cup\bigcup\{F_i(\alpha,\beta):i<\omega_1,\ \{\alpha,\beta\}\in[H]^2\}.
+\end{equation}
+ This is monotone and has size at most \(\aleph_1\) on finite \(H\). It is not required to be idempotent.
+
+\subsection{A coherent family of countable sets}\label{sec:a-coherent-family-of-countable-sets}
+
+In the first extension, let a condition be a countable family of countable subsets of \(\lambda\), well-founded by strict inclusion and with a largest member \(D\). Require:
+
+\begin{itemize}
+\tightlist
+\item
+  Equal-rank members admit an increasing bijection carrying the whole lower subtree of the first to that of the second.
+\item
+  Each strict predecessor family is either upward directed (allow the empty case), or is exactly the union of the two inclusive lower subtrees of equal-rank members whose union is the given node. In the second case the increasing bijection of those members fixes all common coordinates.
+\end{itemize}
+
+Use end extension: the inclusive lower subtree of an old maximum must remain unchanged. This is countably closed. Along a decreasing chain take the union of the families and adjoin the union of the maxima as top if needed. All old trees are preserved and their ranks unchanged, so well-foundedness follows by considering the first old member on a possible descending chain. A new top has directed predecessors and rank strictly greater than any old rank. Extension to include any one coordinate is dense: if absent, add an order-isomorphic disjoint copy of the prior tree with its first coordinate the desired one and form the splitting union top. There is room above every coordinate for this countable order type. If the previous maximum is empty, use the requested singleton as a new top directly; its strict cone is directed.
+
+The forcing has size at most \(\lambda^\omega=\lambda\) and is both \(\omega_2\)-Knaster and \(\nu_i\)-Knaster for every \(i\). Thin countable maxima to a \(\Delta\)-system of the given size using CH or \(\theta_i^\omega=\theta_i\). There are at most \(2^\omega\) possible countable family types on ordinals below \(\omega_1\), including all root positions. Thus two selected trees (indeed any pair in a thinned family) have an increasing identification fixing their overlap and preserving all subtrees. Amalgamate by their union and the splitting top. An old member included in the opposite maximum lies in the common root, hence already occurs in both families by the identification; no old cone is changed. This also shows that \eqref{eq:F} is preserved, by deciding names for disjoint tuples under pairwise compatible conditions and using \eqref{eq:F} on the decided tuples.
+
+Write \(\mathcal F\) for the generic union. It covers \(\lambda\), is directed by inclusion, and the preceding coherence conditions hold. Every strict lower cone is countable and all ranks are countable. The increasing identification of any two equal-rank nodes fixes all coordinates of their intersection. Indeed work by induction within a common upper node. In the directed case reduce to a proper upper node. In the splitting case, if the two lie on opposite sides, copy one into the side of the other, fixing their common coordinates by the split condition, then apply induction there.
+
+Every intermediate rank occurs between comparable nodes: use induction on the upper rank, descending to the appropriate immediate side in the split case. In a directed cone choose a strict predecessor of rank at least the desired rank and a common predecessor extending it and the lower node. The ranks are unbounded in \(\omega_1\): below any condition one can repeatedly take disjoint splitting copies or countable unions to raise the top rank past any specified countable ordinal. Directedness then gives extensions of a node to every higher countable rank by the intermediate-rank assertion.
+
+We need countable elementary submodels \(N\) containing any prescribed parameters in a sufficiently large \(H_\chi\) such that
+\begin{equation*}\label{eq:star}
+ X_0=N\cap\lambda\in\mathcal F,\qquad \{Y\in\mathcal F:Y\subsetneq X_0\}\subseteq N. \tag{*}
+\end{equation*}
+ Here is the name argument. Start before this forcing with a condition, names for the structure, its Skolem functions and the prescribed parameters, and a countable elementary model \(M\) of a sufficiently large ground structure containing all of these. Construct a descending sequence of conditions in \(M\) below the starting condition meeting all dense sets in \(M\) and including every member of \(M\cap\lambda\) in its successive maxima. Add top \(M\cap\lambda\) in the closure construction. In the extension below that condition take as \(N\) the interpretations of names in \(M\) for elements of the indicated structure. Explicitly one may use names forced by the starting condition to lie in the structure, closing under the named Skolem functions by the maximal principle and elementarity. A name in \(M\) interpreted as an ordinal below \(\lambda\) must take its value in \(M\): a dense set in \(M\) decides either this value or failure of the bound, and a deciding condition in \(M\) decides a ground ordinal in \(M\). Conversely include canonical names for elements of \(M\cap\lambda\). Thus \(N\cap\lambda=M\cap\lambda\). Every strict predecessor of that top already occurs in an earlier countable family in \(M\), hence belongs to \(M\) and its canonical name is available in \(M\). End extension precludes any new predecessor. This proves (*) for the parameters; arbitrary extra Skolem functions can be included.
+
+Write \(\delta=N\cap\omega_1\). The rank of \(X_0\) is \(\delta\): all ranks \(<\delta\) have representatives in \(N\), necessarily strict subsets of \(X_0\) since \(X_0\notin N\). The predecessors in (*) have ranks in \(N\), hence below \(\delta\). For any \(Y\in\mathcal F\) of rank \(<\delta\), extend it to rank \(\delta\) and identify that extension with \(X_0\). The copy \(Z_Y\) of \(Y\) is a predecessor in \(N\) containing \(Y\cap X_0\), by coherence on shared coordinates.
+
+\subsection{A finite matrix forcing}\label{sec:a-finite-matrix-forcing}
+
+Now take conditions \(p=(a_p,m_p,\mathcal A_p)\) with finite \(a_p\subseteq\lambda\), \(m_p:[a_p]^2\to\omega_1\), and finite \(\mathcal A_p\subseteq\mathcal F\). For each \(Y\in\mathcal A_p\) impose
+\begin{equation}\label{eq:cap}
+m_p(\alpha,\beta)<\max(\omega,\operatorname{rank}(Y))\quad(\{\alpha,\beta\}\in[a_p\cap Y]^2).
+\end{equation}
+ Order by simultaneous extension. This strict bound, always permitting 0 and 1, avoids a boundary issue with rank equal to a model height. Every finite list of coordinates can be inserted in \(a_p\) by assigning zero to fresh pairs. The generic matrix is denoted \(M\).
+
+The support \(D_p=a_p\cup\bigcup\mathcal A_p\) is countable. Thin supports by \(\Delta\)-systems and thin the countable templates (including the positions of the common root, the finite distinguished subset, all finite matrix values, side-set membership and side ranks). This works for \(\omega_2\) and every \(\nu_i\) by CH and \(\theta_i^\omega=\theta_i\) before this forcing. Amalgamate any two such twins, assigning arbitrary countable ordinals to the new cross pairs of genuinely private finite entries. No old side set sees a cross pair. A pair from one matrix seen by a side of the other has both entries in the common root, where the two finite matrices agree including their domains. This proves Knaster at the indicated cardinals.
+
+To preserve \(\omega_1\), choose a model \(N\) as in (*) with all relevant parameters including \(p\in N\). Take \(\chi\) large enough for the names, dense sets and involved antichains. Include any needed forcing-decision predicates on these data among the parameters or as extra relations of the elementary structure. Add \(X_0\) to the sides of \(p\), giving a condition \(p^*\) since the old entries have values \(<\delta\). For any extension \(q\) of \(p^*\), its restriction \(q|N\) using \(a_q\cap N\), the restricted matrix and \(\mathcal A_q\cap N\) is in \(N\); the retained matrix values are \(<\delta\) by the \(X_0\) side. Fix a finite union \(Z\in N\) containing \(a_q\cap N\) and all the copies \(Z_Y\) from \S2 for \(Y\in\mathcal A_q\) of rank \(<\delta\). Thus \(Z\subseteq N\).
+
+For a dense open set in \(N\), first extend \(q\) to lie in that set before taking its restriction and \(Z\). By elementarity choose \(s\in N\) there extending \(q|N\) and adding no finite entries in \(Z\): \(q\) itself witnesses this existence in the large structure. Then \(s,q\) are compatible. A pair from \(q\) seen by a side of \(s\) is already in \(q|N\). A pair in \(s\) seen by a side of \(q\) of rank at least \(\delta\) has value \(<\delta\), and for a lower rank both its entries lie in \(Z\) and hence in \(q|N\). New pairs between \(a_q\setminus N\) and \(a_s\setminus a_q\) can be assigned any values \(<\delta\): sides of \(s\) do not see the former entries and low sides of \(q\) do not see the latter. This establishes \(N\)-genericity of \(p^*\), enough to exclude a countable cofinal sequence in \(\omega_1\) by taking its name in \(N\). Along with the chain condition, this preserves cardinals and in particular \(\operatorname{cf}(\lambda)=\omega_1\).
+
+There are at most \(\lambda\) reals in the extension. For each real name and each starting condition, apply the preceding argument to a model also containing that name. Below the master condition, each digit is decided by some member of a fixed countable collection of conditions with assigned values (the deciding dense set restricted to \(N\)). The countably many triples (digit index, deciding condition, digit value) give a name agreeing with the original below that master condition, with arbitrary default elsewhere. This supplies a ground-model countable code for the real name locally on a dense set, and there are at most \(\lambda^\omega=\lambda\) such codes. Conversely fix pairwise disjoint coordinate pairs \(d_{\alpha n}\) for \(\alpha<\lambda,\ n<\omega\). For each \(\alpha\) read a real by recording whether \(M(d_{\alpha n})\) is zero. Distinct \(\alpha,\beta\) give distinct reals: one can always choose a fresh \(n\) for both pairs and prescribe 0 and 1. Thus \(\mathfrak c=\lambda\), which in turn gives \(\lambda^\omega=\lambda\) again.
+
+The following properties hold in the extension.
+
+\begin{lemma}\label{lem:matrix102}
+\textbf{(U)} Given uncountably many pairwise disjoint finite nonempty sets and fixed \(\gamma<\omega_1\), two have all their cross entries \(>\gamma\).
+\end{lemma}
+\begin{proof}
+Take \(N\) containing the family name and threshold. Below \(p^*\) decide a member \(u\) disjoint from \(N\) (use disjointness and uncountability), with \(u\subseteq a_q\). In reflecting \(q\) into \(N\), require \(s\) to decide a family member \(v\subseteq a_s\) outside \(Z\). This is possible by elementarity since \(u\) misses \(Z\). Prescribe the new cross pairs \(u\times v\) values strictly between \(\gamma\) and \(\delta\), possible because \(\delta\) is a limit ordinal. The construction works below any starting condition.
+\end{proof}
+
+\begin{lemma}\label{lem:matrix104}
+\textbf{(FU)} Given \(\nu_i\) pairwise disjoint finite nonempty sets, a finite \(W\subseteq\theta_i\) and \(\gamma<\omega_1\), two have all their cross pairs satisfying both \(F_i\supseteq W\) and \(M>\gamma\).
+\end{lemma}
+\begin{proof}
+Decide individual names by conditions including their members in the finite matrices. Thin those conditions to \(\nu_i\) twins as above, ignoring the forced members that meet the common support root (only countably many). The decided sets are disjoint by compatibility. Apply \eqref{eq:F} before the matrix forcing and then freely fill the new matrix entries. For two disjoint families of size \(\nu_i\) one may pair them into \(\nu_i\) disjoint bundles and apply the result to the bundles, selecting the first component of one and second of the other.
+\end{proof}
+
+\begin{lemma}\label{lem:var}
+\textbf{(V)} Fix \(\nu=\nu_i\). Let \((R_j:j<\omega_1)\) be pairwise disjoint finite sets and \((\delta_j:j<\omega_1)\) any sequence of countable ordinals. For a family \(\mathcal B\) of \(\nu\) disjoint finite sets disjoint from those roots, all but countably many \(j\) have \(\nu\) many \(b\in\mathcal B\) with every entry of \(M(b,R_j)\) above \(\delta_j\).
+\end{lemma}
+
+\begin{proof}
+Suppose in the extension the set \(J\) of bad indices is uncountable. Use ground-model names for \(J,(R_j),(\delta_j)\). For each \(j\) take a maximal antichain deciding its membership in \(J\), the finite root and threshold, with that root included in each deciding condition's finite matrix. These antichains may be taken below a fixed starting condition in the filter forcing the names have the correct types. They each have size \(\le\omega_1\) by the chain condition; the union of all their countable supports has size at most \(\omega_1\). In the extension choose a member \(b\) disjoint from these supports and failing the required inequality for every \(j\in J\): the exceptional choices per bad \(j\) are \(<\nu\) and \(\nu>\omega_1\) is regular. The finite set \(b\) is in the ground model. Some condition \(p\) in the filter forces those failures simultaneously, with \(b\subseteq a_p\). Each \(R_j\) with \(j\in J\) is nonempty by the definition of badness. Choose an actual \(j\in J\) whose \(R_j\) misses \(D_p\), and the corresponding deciding condition \(q\) in the filter. The conditions \(p,q\) are compatible. Form a common extension using just their side sets and finite entries, retaining all prescribed values and assigning zero to otherwise unprescribed cross pairs, except that the entries of \(b\times R_j\) can be made greater than \(\delta_j\) because neither old support contains such a pair. This contradicts \(p\). The use of antichains for the roots only, not for the large family of petals, is essential.
+\end{proof}
+
+\subsection{A two-group selection}\label{sec:a-two-group-selection}
+
+\begin{lemma}[Two-group selection]\label{lem:groups}
+Fix a finite common root \(W\subseteq\theta_i\), a countable bound \(\delta_*\), and \(\nu=\nu_i\). Suppose \(\omega_1\) groups consist of finite disjoint private roots \(R_j\) and families \(\mathcal B_j\) of \(\nu\) finite nonempty varying petals. All private sets are disjoint from one another and from \(W\). Give each group any countable threshold \(\delta_j\ge\delta_*\).
+
+There exist \(j<k\), \(b\in\mathcal B_j,\ c\in\mathcal B_k\) such that:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  All pairs between \(R_j\cup b\) and \(R_k\cup c\) have matrix value \(>\delta_*\).
+\item
+  All pairs between \(b\) and \(R_k\cup c\) have matrix value \(>\delta_k\).
+\item
+  All pairs between \(b\) and \(c\) code \(W\) at \(F_i\), and have matrix value also above \(\delta_j\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Connect \(j<k\) if \(M(R_j,R_k)>\delta_*\) and \(\nu\) many \(c\in\mathcal B_k\) satisfy \(M(R_j,c)>\delta_*\), with inequalities entrywise. This graph has no uncountable independent set: for each \(k\) of such a set choose \(c_k\) avoiding the \(<\nu\) good choices for every earlier \(j\) for which there are fewer than \(\nu\) such choices. There are only countably many earlier indices. Now apply (U) to \(R_k\cup c_k\). The resulting pair must be connected. Thus some \(j\) has uncountably many later neighbors, else greedy recursion of length \(\omega_1\) constructs an uncountable independent set. By (V) for \(\mathcal B_j\) choose such a \(k\) with \(\nu\) many \(b\) satisfying the second bound against \(R_k\). Apply the two-family version of (FU) to these two restricted petal families at threshold \(\max(\delta_j,\delta_k)\) to conclude.
+\end{proof}
+
+Nothing in this argument gives the variable bound on \(R_j\times R_k\) or \(R_j\times c\). A geometric proof requiring such bounds would not be justified.
+
+\subsection{The support thinning used in the preparation}\label{sec:the-support-thinning-used-in-the-preparation}
+
+For clarity, each infinite-support thinning used in the preparation is an instance of the following. Let \(\tau\) be a regular successor, \(\xi<\tau\) an infinite regular cardinal, and assume \(|[\alpha]^{<\xi}|<\tau\) for all \(\alpha<\tau\). For a sequence \((D_\alpha:\alpha<\tau)\) of sets of size \(<\xi\), relabel their union inside \(\tau\). There is a club of \(\delta<\tau\) with \(D_\alpha\subseteq\delta\) for all \(\alpha<\delta\). Restrict to those such \(\delta\) of cofinality \(\xi\). Pressing down on a bound for \(D_\delta\cap\delta\) and then thinning to constant intersection gives \(\tau\) members constituting a \(\Delta\)-system. For the product split use \(\xi=\theta_i\) or \(\eta^+\) as appropriate; for countable supports use \(\xi=\omega_1\). For finite supports use the ordinary finite \(\Delta\)-system lemma, valid at every uncountable regular cardinal. Template thinning in the semimorass and matrix arguments is performed \emph{before} adding the matrix reals.
+
+\section{Finite profile amalgamation}\label{part:II}
+
+A table fixes membership on the entire rational span of a finite coordinate set. To exclude a proposed avoiding set we will join two tables while putting the sum of two selected vectors into the new table. The difficulty is to preserve the ability to do this again. Alongside convexity we impose six conditions on each single table and prove that three kinds of amalgamation preserve them.
+
+The two constructions involving new points follow the same geometric division as \cite[Definitions~4.1--4.4 and Lemmas~4.6, 5.1]{Neroli}: add a single sum and its negative for one kind of witness, or add a translated convex hull and its negative in the remaining case. The earlier argument tests admissibility through every finite history of copying operations. Here the tests concern finite trees of rational vectors in a single table. We use rational convexity, not just midpoint closure, throughout.
+
+\subsection{Geometry and notation}\label{sec:geometry-and-notation}
+
+Let \(V=\mathbb Q^{(\lambda)}\), with standard coordinate vectors \(e_\alpha\). Write \(V_D\) for the span of a finite coordinate set \(D\). A vector has finite support; for a tuple take the union of the supports of its entries. The height \(\ell(v)\) is the maximum level \(\ell(\alpha)\) on the support of \(v\). The rank \(R(D)\) is the maximum of the levels of coordinates in \(D\) and the labels \(M(\alpha,\beta)\) on its unordered pairs. Put \(\ell(0)=R(\varnothing)=-1\), a formal bottom value. Extend \(R\) and \(\Gamma\) to vectors and tuples by taking their supports. Here \(\Gamma(D)\) is the set consisting of \(D\) and the coordinate codes assigned to its pairs, as in Part~\ref{part:I}. The geometry uses only monotonicity, \(D\subseteq\Gamma(D)\), and the incidences of these codes with the specified finite supports. No idempotence of \(\Gamma\) is assumed.
+
+All convex combinations, segments and hulls in this part are over \(\mathbb Q\). A \textbf{table} on \(V_D\) is a semilinear subset \(S\subseteq V_D\), that is, a finite union of pieces defined by rational linear equalities and weak or strict inequalities. An extension enlarges the coordinate set and has exactly the old intersection with the old span. The empty support with empty table is allowed.
+
+A \textbf{valid table} is symmetric (\(S=-S\)), is sum-free (\(s+t\notin S\) for all \(s,t\in S\), including \(s=t\)), and satisfies the following universal implications. Quantification of vectors and finite tuples in the tests is over the table's whole span.
+
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\Alph{enumi})}
+  \setcounter{enumi}{4}
+  \tightlist
+  \item
+    If \(s,t\in S\) and \(R(s-t)<\ell(s)\), then the whole rational closed segment between \(s\) and \(t\) lies in \(S\). The levels of the two endpoints agree here.
+  \end{enumerate}
+\item
+  (K1) For \(w\) bad over \(B\) (defined below), if both \(w+h\) and \(w-h\) lie in \(S\), then \(\{\alpha\in\operatorname{supp}w:\ell(\alpha)>R(B)\}\subseteq\Gamma(h)\).
+\item
+  (K2) For \(w\) bad over \(B\), \(w+h\in S\) and \(R(w-h)<\ell(w)\) implies the same support conclusion.
+\item
+  (K3), (K4) The two cancellation tests in \S2.
+\item
+  (K5), (K6) The two endpoint tests in \S2.
+\end{itemize}
+
+\begin{definition}\label{def:bad}
+A vector \(w\) is \textbf{bad over} a finite nonempty set \(B\) of shifts if \(w,2w\notin S\), \(R(B)<\ell(w)\), \(w+B\subseteq S\), and
+\begin{equation}\label{eq:bad}
+\big(\operatorname{conv}(B\cup\{w\})-\operatorname{conv}(B\cup\{w\})\big)\cap S\ne\varnothing.
+\end{equation}
+ We also call \(B\) an anchor tuple, ignoring repeated entries. A point \(w+b\) with \(b\in B\) is an anchor. \end{definition}
+
+The last test is equivalent, under the other assumptions, to the existence of a \textbf{dangerous difference}
+
+\begin{equation}\label{eq:danger}
+D=r w+\sum_{b\in B} e_b b\in S,\qquad 0<r<1,\quad \sum_b e_b=-r.
+\end{equation}
+
+Here \(r\) and the \(e_b\) must be differences of the two convex weight distributions on \(\{w\}\cup B\), not merely coefficients satisfying the displayed equations. To prove the equivalence, first note that \(w+\operatorname{conv}(B)\subseteq S\) by (E): each successive interpolation uses a difference supported on \(B\) and retains the high coordinates of \(w\). If the two weights at \(w\) are equal, replace both occurrences of \(w\) by the same member of \(B\). The resulting difference of two points of \(\operatorname{conv}(B)\) cannot be in \(S\) by sum-freeness of the two translates by \(w\). Otherwise use symmetry to orient the difference with \(r>0\). If \(r=1\), the difference is \(w-\bar b\) for some \(\bar b\in\operatorname{conv}(B)\). Its midpoint with \(w+\bar b\) is \(w\), forbidden by (E) and the assumption \(w\notin S\). Thus \(0<r<1\), as claimed. This is the rational-hull counterpart of Neroli's Lemma 4.3.
+
+\subsection{Profiles and the four auxiliary tests}\label{sec:profiles-and-the-four-auxiliary-tests}
+
+\begin{definition}[Profile]\label{def:profile}
+For an ordinal threshold \(L<\omega_1\), a \textbf{profile} is a finite witness tree with a value \(v\) and a finite nonempty set \(D_v\) of positive rational scales. The generation rules are as follows.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A leaf of rational scale \(r>0\) has value \(v=(\sum a_t s_t)/r\), \(s_t\in S\), \(\sum a_t=1\) with \textbf{signed} rational coefficients, and \(R(s_t-s_{t'})<L\) for every pair. Its scale set is \(\{r\}\). In particular \(s/r\) is always allowed. Signs of denominators can be absorbed by symmetry of \(S\).
+\item
+  If \((v_1,D_1),(v_2,D_2)\) are profiles at the same threshold with \(R(v_1-v_2)<L\), then \((p v_1+(1-p)v_2,D_1\cup D_2)\) is a profile at \(L\) for any rational \(0<p<1\). \textbf{Only the immediate child difference} is rank tested. No union of hidden supports from descendants is required.
+\end{enumerate}
+\end{definition}
+
+In a leaf, the normalized generators \(s_t/r\) all agree at each coordinate of level at least \(L\), by the rank test. Since the weights sum to one, their common coordinate is that of the leaf value. At an internal node the child values also agree there. Induction therefore gives agreement with the final value at every such coordinate for \textbf{every} normalized generator of the tree. A profile valid at \(L\) stays valid at any larger threshold.
+
+A value is \textbf{ordinary} at \(L\) if it has such a profile. It is \textbf{dominant} at \(L\) if it has a single profile with at least two distinct leaf scales. Ordinary does not exclude dominant. Multiplication by a nonzero rational \(q\) changes each scale \(a\) to \(a/|q|\); when \(q<0\) negate the generators by symmetry. Affine and convex weights are unchanged. Every tested difference has the same support as before, so this gives a profile of \(qv\) and preserves dominance.
+
+\begin{lemma}\label{lem:dominant}
+If \(w\) is bad over \(B\) and \(L>R(B)\), it has a dominant profile.
+\end{lemma}
+\begin{proof}
+With the dangerous \(D\) above, the two child values are
+
+\[D/r,\qquad -\sum_b(e_b/r)(w+b).\]
+
+The second child is a legal signed affine leaf since \(\sum_b(-e_b/r)=1\). The difference of the children is \((2/r)\sum_b e_b b\), of rank at most \(R(B)\). Their average is \(w\), and their scales are \(r\) and \(1\). This certificate will substitute for membership after a fold.
+\end{proof}
+
+\subsubsection*{Cancellation tests}
+
+\emph{(K3).} Suppose \(A+B+C=0\) (in this condition the letters are vectors, not anchor tuples). Suppose there are coordinates \(\zeta,j\) such that
+
+\begin{equation}\label{eq:cancel}
+A_\zeta=-2B_\zeta=-2C_\zeta\ne0,\qquad B_j=-2A_j=-2C_j\ne0.
+\end{equation}
+
+If \(A\) is dominant at \(\ell(\zeta)\), \(B\) dominant at \(\ell(j)\) and \(C\) ordinary at \(\min(\ell(\zeta),\ell(j))\), require
+
+\begin{equation}\label{eq:code}
+\zeta\in\Gamma(B-C)\quad\text{or}\quad j\in\Gamma(A-C).
+\end{equation}
+
+These are alternative codes, not simultaneous requirements. The three vectors are pairwise nonproportional on the two specified coordinates. By swapping \(A,\zeta\) with \(B,j\) we can always take \(\ell(\zeta)\ge\ell(j)\).
+
+\emph{(K4).} Use the same implication as (K3), except that the condition on \(C\) is \(R(C)<\ell(A)\) rather than existence of a profile. There is no assumption that \(C\) belongs to \(S\).
+
+The two thresholds are essential to this argument. In the application in \S8 the badness of \(w\) provides a certificate of \(2w\) at the missing height \(\ell(\zeta)\), while badness of the selected test vector \(T\) gives a certificate of \(-2T\) at a private maximum \(\ell(j)\). The shifts certifying \(w\) can have rank at least \(\ell(j)\). Lowering its threshold may lose the certificate, and raising the threshold at \(j\) may lose the required agreement of normalized generators at that coordinate.
+
+\subsubsection*{Endpoint tests}
+
+The following two guards deal with new \textbf{mixed} bad points in a singleton amalgam. One cannot simply fold badness: as seen in \S4, the new point \(z=T+T'\) folds to \(2T\), which is not in the old table when \(T\) is bad.
+
+Fix two coordinates \(\zeta,k\) with \(Z=\ell(\zeta)>K=\ell(k)\), and any rational \(\rho>1\). Let
+\begin{equation}\label{eq:endpoint}
+p_\zeta=q_\zeta\ne0,\qquad p_k=\rho q_k\ne0,\qquad w=(p+q)/2.
+\end{equation}
+ Require \(w\) dominant at \(Z\). Set
+\begin{equation}\label{eq:support}
+J_\rho(p,q;k)=\operatorname{supp}(p-\rho q)\ \cup\
+\{\alpha\in\operatorname{supp}p\cup\operatorname{supp}q:\ell(\alpha)>K\}.
+\end{equation}
+ The conclusion of each guard is
+\begin{equation}\label{eq:endpoint-code}
+\zeta\in\Gamma(p-q)\quad\text{or}\quad k\in\Gamma(J_\rho(p,q;k)).
+\end{equation}
+
+\emph{(K5).} Under the preceding assumptions, require the conclusion when both \(p,q\) are ordinary profiles at \(K\) and there is a \textbf{shadow} \(D\) dominant at \(K\) with \(D_\zeta=p_\zeta,\ D_k=p_k\) and \[R\big(\{k\}\cup(\operatorname{supp}D\setminus(\operatorname{supp}p\cup\operatorname{supp}q))\big)<Z.\]
+
+\emph{(K6).} Require the same conclusion when one of \(p,q\) is ordinary at \(K\) and the other, denoted by \(e\), has \(R(e)<\ell(w)\). No shadow is required. In this case the ordinary endpoint and \(w\) have common maximum level strictly above \(Z\), because \(e_\zeta=w_\zeta\ne0\) and \(2w-e\) retains the highest coordinates of \(2w\).
+
+The initial use in \S8 has \(\rho=2\). The proof of preservation in \S7 replaces \(\rho\) by \(2\rho\) in one case. Thus an entire doubling family is used, not just the ratio two.
+
+\subsection{Amalgam setup}\label{sec:amalgam-setup}
+
+Write the union of the two finite supports as \(W\sqcup P\sqcup Q\), with \(W\) shared. Denote the given valid tables by \(S_P\subseteq V_{W\cup P}\) and \(S_Q\subseteq V_{W\cup Q}\). They agree on \(V_W\), and \(S_0=S_P\cup S_Q\). Subscripts on vectors denote coordinate projections. A \textbf{pure} \(P\) vector has zero \(Q\) projection and may have arbitrary \(W\) components; similarly for pure \(Q\). A vector on \(W\) is pure on both sides. A \textbf{mixed} vector has both private projections nonzero. In all three constructions assume every \(M(\alpha,\beta)\) for \(\alpha\in P,\beta\in Q\) is strictly above \(R(W)\).
+
+A \textbf{weak twin} identification is a coordinate bijection \(W\cup P\to W\cup Q\) fixing \(W\) pointwise, preserving the old tables, all closure incidences on the side supports, and all comparisons \(R(D)<\ell(\alpha)\) against levels at most \(R(W)\). For the comparison requirement it suffices that all finitely many coordinate-level and matrix-rank positions at or below \(R(W)\) match exactly, while positions above it may vary. In a same-level amalgam we require \textbf{full twins}, preserving the actual ordinal values of every coordinate level and every pair rank, including those above \(R(W)\). In particular the incidence requirement for either type means that \(a\in\Gamma(D)\) is preserved whenever \(a,D\) lie on the same side. A fold identifies the two private parts by their twin map, retaining one and fixing \(W\).
+
+\begin{theorem}[Finite amalgamation]\label{thm:amalgam}
+With weak twins, the free union \(S_0\) is a valid common extension. For full twins with the extra hypotheses of \S4 the singleton table \(S_0\cup\{\pm(T+T')\}\) is also a valid common extension. For weak twins under the cross-level hypotheses of \S5 the two translated hulls specified there give a valid common extension containing \(x+y\). The conclusions concern separate choices of table on the union of supports: no new point is added to a span that has already been fixed by one of the two input conditions.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:amalgam}]
+We organize the proof by the tests being preserved. The free union preserves sum-freeness: a sum of genuinely opposite pure points is mixed, and any pure violation would be old. It preserves (E) because a difference of points on genuinely opposite sides retains both private projections and has rank above \(R(W)\), hence at least the height of either endpoint. Points on a single side are covered by that table. Sections 3--5 verify (K3), \S6 verifies (K4), \S7 verifies (K5)--(K6), \S8 returns to (K1)--(K2), and \S9 verifies the table class and exact extensions. The use of \textbf{old} (K1) and (K2) in \S4 precedes, and does not assume, their preservation.
+
+All profiles tested in (K3)--(K6) have a nonzero coordinate of level at least their own threshold. In particular their thresholds are at most the maximum coordinate level of the current finite support.
+
+\emph{Free-union profiles.} For a profile with a nonzero coordinate of level at least its threshold, if that coordinate is private then all generators belong to the corresponding side. Otherwise if that coordinate is shared, the threshold is at most \(R(W)\). No low-rank difference can meet both private sides. Induction from leaves to binary nodes proves that every profile value is pure. A root-only value can still have a derivation using private cancellations. In checking (K3), the common higher test coordinate if private confines all three profiles to its side. If shared, all three values are pure, and the triple identity forces all onto one side: a single private contribution cannot cancel. Fold the other side into the retained side. At every leaf and internal node the tested differences are supported on one side and their rank comparisons persist by weak twinning. Thus the actual three values, individual scales, and support codes are unchanged, and (K3) follows from the old table.
+
+\subsection{Same-level singleton: exact hypotheses and (K3)}\label{sec:same-level-singleton-exact-hypotheses-and-k3}
+
+Take full twins as in \S3, and corresponding vectors \(T=m+u\), \(T'=m+v\), with \(m\in V_W\) and \(0\ne u\in V_P\), \(0\ne v\in V_Q\). Let \(I=\ell(u)=\ell(v)\) and \(z=T+T'\). Then \(\ell(z)=\ell(T)=\ell(T')\), including when a shared coordinate is highest. Assume the following:
+
+\begin{itemize}
+\tightlist
+\item
+  Every label \(M(\alpha,\beta)\) for \(\alpha\in P,\beta\in Q\) exceeds the maximum coordinate level of the two supports, in addition to exceeding \(R(W)\).
+\item
+  \(T\) is bad over \(B_0\subseteq V_W\) with \(R(B_0)<I\). \(T'\) has the same property.
+\item
+  \((P\cup Q)\cap\Gamma(W)=\varnothing\). There are \(\alpha\in\operatorname{supp}u,\ \beta\in\operatorname{supp}v\) with \(\ell(\alpha),\ell(\beta)>R(B_0)\) such that \(\Gamma(\{\alpha,\beta\})\) contains every \(\xi\in W\) of level at most \(R(B_0)\). No such requirement is imposed on higher shared coordinates.
+\end{itemize}
+
+\emph{Admissibility and isolation.} Insert only \(\pm z\) into \(S_0\). We check the two possible obstructions corresponding to (P) and (H) in Neroli's Lemma 4.6, using (K1) and (K2) on the input tables.
+
+A decomposition \(z=s_1+s_2\) into old points would have to split as \(s_1=T+h\), \(s_2=T'-h\) with \(h\) shared. Folding yields old endpoints \(T\pm h\), contrary to (K1) for \(T\) on a private coordinate of level \(I\) outside \(\Gamma(W)\). No sum involving two signed copies of \(z\) can give an old point except possibly zero, which is not in the table. Three signed copies cannot form a sum relation.
+
+If an old \(s\) had \(R(z-s)<\ell(z)\), then, say, \(s\) is pure \(P\) with \(s_P=u\): the opposite full private part is present, so the \(P\) contribution to the difference must vanish. Write \(s=T+h\) with \(h\) shared. Then \(R(T-h)=R(T'-h)<\ell(T)\), contrary to (K2) at the same private coordinate. Thus \(z\) is isolated from all old points for this rank test; the same holds for \(-z\) by symmetry, and the two signs have difference \(2z\) of rank at least \(\ell(z)\). This proves (E) and also isolates the new points in every leaf at a threshold \(L\le\ell(z)\).
+
+\emph{Profiles involving a new point.} We consider profiles with a nonzero coordinate at or above their threshold \(L\). If there is a new generator, agreement there implies \(L\le\ell(z)\). A profile involving \(z\) or \(-z\) has mixed projection \((c u,d v)\) with \(cd>0\). Indeed the new point is isolated in any leaf, and the old leaves have pure values because no low difference can meet both private sides. At a binary node a mixed child combined with a pure one must agree in the private projection of the pure side, since a difference touching both sides is disallowed. Two mixed children must agree on at least one private projection and hence have the same signs in both. Positive convex combination preserves the assertion. Old-only subtrees cannot mix sides. At a threshold at most \(I\), any profile using \(z\) must moreover consist only of copies of exactly the same normalized \(\pm z\): both private parts have nonzero high coordinates, fixing the sign and scale, and no old generator can agree there. Such a profile is never dominant.
+
+\emph{Folding full twins.} If a relevant profile uses a new point and \(L>R(B_0)\), it can be folded to either side. The following verification also covers profiles that use only old points, for which no lower bound in terms of \(B_0\) is required.
+
+\begin{itemize}
+\tightlist
+\item
+  For a full-twin fold to the first side write \(\pi(w+p+q)=w+p+\tau(q)\), where \(w,p,q\) are the three coordinate projections and \(\tau:V_Q\to V_P\) is the twin identification. The map is rational linear. Let \(L\) be a relevant threshold. It is at most the maximum old coordinate height, since the root profile being tested has a nonzero coordinate of height at least \(L\). Every difference of rank \(<L\) meets at most one private side, by the large singleton cross ranks. Such a difference is either fixed by \(\pi\) or exactly relabeled; its rank is \textbf{unchanged} because the full twins match all actual levels and pair ranks. This applies also to the zero difference.
+\item
+  Old-only leaves fold by keeping their signed weights and scale. All generators land in the retained old table, and the pairwise rank tests just checked remain true. A leaf using \(\pm z\) is isolated whenever it can occur in a tested profile: its high coordinate implies \(L\le\ell(z)\), and neither an old point nor the opposite sign can have sufficiently low difference. Repeated copies of the same sign simply total that sign because the weights sum to one.
+\item
+  At a threshold \(L>R(B_0)\), replace such a leaf \(\pm z/a\) by the witness for \(\pm2T/a\) from the two-child certificate of \S2 for \(T\) with dangerous coefficient \(r\). Its new scale set is \(\{ar/2,a/2\}\). These two values are distinct. \emph{The previous scale set of a tree using the new point need not be preserved.} What is preserved is the folded value and the implication ``dominant before implies dominant after'': either the tree was old-only, or one substituted leaf already contributes two scales.
+\item
+  At an internal node, both substituted child values are exactly their linear images. Their difference is the image of the original \emph{immediate-child} difference and therefore has the same rank. Keeping the original positive rational weight gives exactly the folded parent value. Differences of hidden descendants on opposite sides are never tested here. Induction proves the claim at every depth. At lower thresholds without the certificate, the argument must instead use direct coding or change the tested triple or endpoint pair as in \S\S4 and 7.
+\end{itemize}
+
+\emph{Transferring a code.} For a shared coordinate obtained after folding a difference \(d\) of two profile values, suppose \(d_P=a u,d_Q=b v\). If \(a\ne0\), folding to \(P\) gives a support contained in the original support. If \(a=0,b\ne0\), use the other side instead: the twin map on the folded support takes it into the original support and preserves the incidence of the shared coordinate in its code. The case \(a=b=0\) is immediate. Monotonicity of \(\Gamma\) therefore transfers any such folded code back to the original difference. This assertion is about these specific support shapes, not an identity between arbitrary codes under folding.
+
+\emph{Verification of (K3).} Suppose its hypotheses hold and \(\ell(\zeta)\ge\ell(j)\). If no profile involves the new point use the free union proof. Otherwise all three private projections individually have the form \((a u,b v)\), allowing zeros. To see this, with only one mixed profile the other two must be on opposite sides and have their private parts fixed by cancellation. With two mixed profiles cancellation determines the third.
+
+\emph{Case 1: \(\ell(j)>I\).} Both test coordinates lie in \(W\): all mixed private projections are supported on \(u,v\), whose maximum level is \(I\). All involved thresholds exceed \(R(B_0)\). Fold and transfer either code as just proved.
+
+\emph{Case 2: \(\ell(j)\le I<\ell(\zeta)\).} The coordinate \(\zeta\) lies in \(W\). \(B\) is pure since it is dominant at a threshold at most \(I\). If \(C\) is pure, \(A\) is mixed, \(B,C\) are opposite, and \(j\) is shared. Fold as above since only \(A\) requires a substitution. Otherwise \(C=\gamma z\) and, say, \(B\) is pure \(P\). Then \(A_Q=-\gamma v\), and \(A_P=c u\) with \(c\gamma\le0\): take \(c=0\) if \(A\) is pure \(Q\), and otherwise use the sign conclusion for mixed profiles. Thus \(j\) cannot be in \(P\), as \(A_j=C_j\ne0\), or in \(Q\), as \(B_j\ne0\). If \(\ell(j)>R(B_0)\), fold. Otherwise \(j\) is coded directly by \(A-C\), which contains both full private parts.
+
+\emph{Case 3: \(\ell(\zeta)\le I\).} Only \(C\) can involve the new point, hence \(C=\gamma z\) and \(A,B\) are pure opposite sides. Both test coordinates are shared. If \(\ell(\zeta)\le R(B_0)\) the full private pair contained in \(B-C\) directly codes \(\zeta\). Otherwise fold to \(P\) and choose \(k\) in the support of \(u\) with \(\ell(k)=I\). Write \(A',B',C'\) for the folded values. At \(k\),
+
+\[A'_k=B'_k=-\gamma u_k,\qquad C'_k=2\gamma u_k.\]
+
+Use \((A',C',B')\) as the triple at coordinates \((\zeta,k)\). Indeed \(A'\) is dominant at \(\ell(\zeta)\), \(C'=2\gamma T\) dominant at \(I\), and \(B'\) ordinary at \(\ell(\zeta)\) since its former threshold was at most that. The reverse code \(k\in\Gamma(A'-B')\) is impossible: \(A'-B'\) is entirely shared and \(k\) was chosen outside \(\Gamma(W)\). Thus the forward code at \(\zeta\) transfers, as required.
+
+\subsection{Cross-level fan and (K3)}\label{sec:cross-level-fan-and-k3}
+
+Take weak twins as in \S3. Write \(x=m+v\) on the earlier side \(Q\), \(y=m+u\) on the later side \(P\), with \(m\in V_W\) and corresponding nonzero private parts \(v\in V_Q,u\in V_P\). Put \(i=\ell(v)=\ell(x)\), \(J=\ell(u)=\ell(y)\), with \(R(W)<i<J\). In addition to all cross labels being above \(R(W)\), assume:
+
+\begin{itemize}
+\tightlist
+\item
+  There is an \(\alpha\in\operatorname{supp}v\) such that \(M(\alpha,\beta)\) exceeds every old coordinate level for every \(\beta\in P\). Thus no low-rank difference containing the full private support of \(v\) can also meet \(P\).
+\item
+  There are \(\alpha_0\in\operatorname{supp}v,\ \beta_0\in\operatorname{supp}u\), both of level above \(R(W)\), with \(W\subseteq\Gamma(\{\alpha_0,\beta_0\})\). Call this the coding pair. It need not use the same \(\alpha\) as the strong rank hypothesis.
+\end{itemize}
+
+These are all the additional label requirements. In Part~\ref{part:III} both selected indices for the coding pair will be varying petal indices. There is no corresponding strong rank hypothesis for late varying coordinates against arbitrary early fixed root indices. By weak twinning the following two descriptions agree:
+
+\begin{equation}\label{eq:fan}
+D=\{b\in V_W:y+b\in S_P\}=\{b\in V_W:x+b\in S_Q\}.
+\end{equation}
+
+It is convex by (E). Here \(S_P,S_Q\) denote the old tables. Assume \(x,2x\notin S_Q\) and \(x\) is not bad over any finite tuple drawn from \(D\). Insert the \textbf{positive fan} \(y+H\) and its negative into \(S_0\), where \(H=\operatorname{conv}(D\cup\{x\})\). This is the rational version of the translated hull in Neroli, \S5, equations (5.1)--(5.3). The \(y+D\) part is old; all genuinely new points have private projections \(\pm(u,t v)\) with \(0<t\le1\). When \(D\) is empty only the two signed copies of \(y+x\) are new.
+
+\emph{Sum-free and (E).} No \(S_Q\) point belongs to \(H-H\): differences of \(D\) alone are impossible by sum-freeness, and a violation using \(x\) involves only finitely many offsets from \(D\), necessarily at least one since \(0\notin S_Q\). They have rank at most \(R(W)<i\) and their translates by \(x\) are in \(S_Q\), so they would witness badness of \(x\). A new point cannot be a sum of two old points. Such a decomposition would be on opposite sides, one summand \(y+b\) with \(b\in D\), and the other a member of \(H-H\). Two new points with the same orientation have a difference in \(H-H\), hence not old; with opposite orientation their difference is mixed. A relation among three new points is impossible by their \(P\) projections. This covers all sums by symmetry. For (E), consider a new point in the positive fan. Another point in that fan is handled by convexity; its negative fan has opposite private \(P\) projection, so difference level at least \(J\). A pure \(Q\) point also gives difference level at least \(J\). Against an old \(P\) point, the difference contains \(t v\) and so cannot have low rank unless its \(P\) part vanishes. The old point then belongs to \(y+D\), and the segment is in the positive fan. The other sign follows by symmetry.
+
+\emph{Profile classification.} At a threshold \(L\le i\), any profile using the new fan and having nonzero high coordinates in both private sides uses only new generators. Indeed the two private maxima determine both sign/scale and parameter \(t\) of all generators, since the normalized projections agree at those maxima. In fact any profile containing a new generator at such a threshold necessarily has those two high coordinates. Its private projections are \((c u,ct v)\), \(c\ne0\), and its scale set is a singleton; the root component need not belong to the original fan because of signed leaf coefficients.
+
+For \(i<L\le J\), any profile involving a new generator has a high coordinate in \(P\). Every old generator is therefore on the \(P\) side. The following dichotomy holds: if its \(Q\) projection vanishes, it is already realizable as a profile with the same scales on side \(P\); otherwise its private projections are \((c u,d v)\) with \(cd\ne0\). No sign assertion is needed here.
+
+To verify the projection claim when \(D\ne\varnothing\), fix \(b_0\in D\) and use a linear map fixing \(V_{W\cup P}\) and sending \(v\) to \(b_0-m\) in \(V_W\) (extend arbitrarily from the span of \(v\) to the remaining \(Q\) directions). Thus \(x\) goes to \(b_0\), projecting each new generator into \(S_P\) by convexity of \(D\). It fixes a final value with zero \(Q\) projection. Every relevant difference is supported on \(P\cup W\) or has a private \(Q\) component equal to a nonzero multiple of \(v\). In the latter case a low-rank difference cannot also meet \(P\), so its projection has rank at most \(R(W)<L\). This proves the projection claim. When \(D=\varnothing\) each leaf involving \(y+x\) can use no old generator: low difference would force an old point \(y+b\) for \(b\in V_W\) (or its negative). At all occurrences the same high \(P\) coordinate fixes the same signed scaling. Positive mixing at nodes gives nonzero total \(Q\) projection whenever a new generator occurs. Finally, the claimed private form follows at a leaf by the same rank argument between a new generator and any old generator in the leaf. At a binary node whose children differ in the \(Q\) coefficient the private \(P\) parts must coincide; if both children have the same nonzero \(Q\) coefficient, both private \(P\) parts are already proportional to \(u\) by induction. The nonzero high \(P\) coordinate fixes the multiplier. At \(L>J\) a profile with a nonzero high coordinate cannot use any fan generator.
+
+\emph{Preservation.} Again write \(\ell(\zeta)\ge\ell(j)\), \(A+B+C=0\), and assume the conditions of (K3).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\ell(\zeta)\le i\), only \(C\) can use a new generator. If it does, the other two are on opposite sides, both coordinates are shared, and \(B-C\) contains both full private parts by cancellation. This codes \(\zeta\).
+\item
+  If \(\ell(j)\le i<\ell(\zeta)\) and a profile uses the fan, then \(\zeta\) is private \(P\) and every old-only profile is on \(P\). \(B\) is old. If \(C\) is old then \(A_Q=0\), so \(A\) can be realized on \(P\). Otherwise \(C_P=c u,C_Q=ct v\) for nonzero \(c,t\). Then \(A_Q=-C_Q\), so \(A_P\) is proportional to \(u\). Its value at \(\zeta\) forces \(A_P=-2C_P\), and \(B_P=C_P\). The coordinate \(j\) cannot be in \(P\) because \(B_j=-2C_j\ne0\), nor in \(Q\) because \(B\) is old \(P\). Consequently \(j\in W\), and \(A-C\) has both full private parts, coding \(j\).
+\item
+  If \(i<\ell(j)\), both coordinates are above the earlier level. If any fan profile occurs then both coordinates are in \(P\): the higher coordinate of the fan profile is in \(P\), and if the profile using the fan is \(A\) with a higher threshold, its nonzero \(Q\) projection is still a multiple of \(v\), while \(W\) is below both thresholds. Profiles with nonzero \(Q\) projection are proportional on the test coordinates, so at most one can occur. Cancellation forces all \(Q\) parts to vanish. Use the projection claim to return to the old table.
+\end{itemize}
+
+\subsection{Low-error (K4)}\label{sec:low-error-k4}
+
+Now suppose the hypotheses of (K4) hold; in particular \(R(C)<\ell(A)\). It follows that \(H=\ell(A)=\ell(B)\), \(A\) and \(B\) have opposite identical-size coefficients at every level-\(H\) coordinate, and \(\ell(\zeta),\ell(j)<H\). This additional condition is designed for (K2). No affiliation of \(C\) with \(S\) is needed.
+
+In a free union, a private coordinate of level \(H\) forces both profile trees onto the same side. If all such coordinates are shared, \(H\le R(W)\), so the support of \(C\) is pure by the cross-rank bound. The two profile values must be pure as well, and they cannot have genuinely opposite private contributions since \(C=-A-B\) is pure. Fold to that side; all ranks being tested are comparisons to shared levels or to lower levels covered by weak twinning.
+
+In a same-level singleton amalgam a genuinely mixed dominant profile requires threshold above \(I\). Say \(A\) is mixed, so \(\ell(\zeta)>I\) and \(H>I\). Since \(C\) has low rank it cannot be mixed. If \(B\) is pure \(P\) then \(C_Q=-A_Q\ne0\), forcing \(C_P=0\). Both test coordinates are therefore shared since they occur in both \(B\) and \(C\). If both \(A,B\) are mixed, both thresholds exceed \(I\) and again both coordinates are shared. Fold as before; \(H\) is retained at a shared coordinate, \(R(C)\) stays below \(H\), and the nonzero private parts of the three vectors are proportional to their full petals. Thus either folded code transfers.
+
+In the cross fan a dominant profile with a nonzero private \(Q\) projection caused by a new generator must have threshold above \(i\). If it is \(A\), then \(\zeta\) is private \(P\). If \(B\) is pure \(P\) then \(C_Q=-A_Q\) contains the full earlier private part while \(C_P\) contains \(\zeta\), contradicting the low rank of \(C\). If both profiles have nonzero \(Q\) contributions from the fan, their \(P\) parts are proportional to \(u\). The ratio at \(\zeta\) gives \(A_P=-2B_P\), incompatible with opposite coefficients at their top coordinate, which is in \(P\). If only \(B\) is mixed, interchange the two test roles. Profiles with vanishing \(Q\) contributions from the fan are old by projection.
+
+In each free-union fold the weak twin hypothesis only concerns levels at most \(R(W)\): a higher common top, if present, confines the generators to its private side without any fold.
+
+\subsection{Preservation of the endpoint tests (K5) and (K6)}\label{sec:preservation-of-the-endpoint-tests-k5-and-k6}
+
+Use the notation \(Z=\ell(\zeta)>K=\ell(k)\), \(w=(p+q)/2\), and \(J_\rho=J_\rho(p,q;k)\) of \S2. In (K5) we have two ordinary endpoints and a dominant shadow. In (K6) one endpoint is a low error. In both tests the center \(w\) is dominant at \(Z\).
+
+\emph{Free union.} If \(\zeta\) is private, all profiles are on its side, and any low endpoint is on that side by the identity. If \(\zeta\) is shared, every profile value is pure. In (K5) \(p,q\) cannot be genuinely opposite, since \(w\) would be mixed. In (K6), if \(w\) and the ordinary endpoint were on genuinely opposite sides, their low residual would be mixed, while their common highest coordinate would have to be shared and the residual rank below \(R(W)\). These are incompatible. Fold preserving the side of \(p,q,w\); any shadow on the opposite side requires \(\zeta,k\) both shared. Its extra support after folding is contained in the image of its former extra support; comparisons to \(Z\) therefore persist. Neither code involves the shadow.
+
+\emph{Same-level bound.} In the setting of \S4 a mixed profile \(v\) high at a shared \(\zeta\) with \(v_\zeta=\gamma z_\zeta\ne0\) has private projections \((c u,d v_{\rm petal})\) with each coefficient having the sign of \(\gamma\) and of magnitude at most \(|\gamma|\). Here \(v_{\rm petal}\) means the private part of \(T'\); below we revert to \(u,v\) for the two petals. The additional bound follows by induction: every new leaf has both coefficients equal to \(\gamma\). Mixing with a pure child retains one coefficient and contracts the other, and two mixed children give convex combinations. This uses actual agreement at \(\zeta\) for all normalized generators.
+
+\emph{Same-level preservation for (K5), (K6).} If a derivation involving the new point occurs, \(\zeta\) must be shared. For \(Z>I\) this is immediate from the mixed projections (or from a mixed shadow). For \(Z\le I\) a mixed \(w\) or shadow is impossible by dominance, and the new ordinary endpoint would have to be \(\gamma z\). In (K5) both endpoints cannot be multiples of \(z\) because the test coordinates specify different ratios. If the endpoints are a new multiple and an old point, the old point and \(w\) are on opposite sides, hence \(\zeta,k\) are shared. In (K6) the same conclusion follows because the low endpoint must be pure and cannot occupy the side of the only other pure value. Whenever the low endpoint occurs in a singleton amalgam it is pure: its rank is less than \(\ell(w)\), which is at most the maximum old coordinate level, whereas a mixed support has strictly greater rank. If \(Z\le I\) and both ordinary endpoints are old, the only remaining possibility would be a mixed dominant profile, already excluded.
+
+Consider first \(k\in W\). If a new occurrence needs substitution at a threshold at most \(R(B_0)\), then \(K\le R(B_0)<I\). If \(p,q,w\) involve a mixed value, their private support union contains both full petals. The high part of \(J_\rho\) therefore contains the coding pair from \S4, whose two levels exceed \(R(B_0)\ge K\), so it codes \(k\). A mixed shadow at such a threshold cannot occur. Otherwise fold. All substitutions take place at thresholds above \(R(B_0)\). The low endpoint in (K6) retains its rank and the top of \(w\) is shared whenever a mixed value occurs: if \(w\) is mixed it has threshold above \(I\), and if \(w\) is pure and the ordinary endpoint is mixed, the common top cannot be private unless the low endpoint has the opposite private coordinate at that same height. The latter assertion follows directly for \(\gamma z\): its two private maxima are equal and a top at \(I\) could not cancel on both sides against a pure \(w\). The shadow extra-support test persists: when a private coordinate of \(p,q\) maps into a fold, it cannot be cancelled by its twin within the same endpoint, since the mixed projections have agreeing signs. Hence the new extra support is contained in the fold of the old one. The rank of that set together with \(k\) was less than \(Z\), so it met at most one private side before folding.
+
+For transfer of the two codes, if \(p,q,w\) have a mixed contribution, all the nonzero private projections are proportional to \(u,v\) by the identity. The support of \(p-q\) is a full private petal on each side where its coefficient is nonzero. For \(J_\rho\), a nonzero coefficient in \(p-\rho q\) gives the full corresponding private petal; the remaining high-coordinate unions correspond exactly across the two petals. Thus folded support is contained in the original support on some side up to twin identification, as in \S4. If the only mixed derivation was the shadow, choose the fold retaining the supports of \(p,q\).
+
+Now let \(k\) be private. A mixed shadow with old \(p,q,w\) is impossible: it would require \(K>I\) while any private coordinate in the mixed shadow has level at most \(I\). A mixed \(w\) with both endpoints pure is also impossible, as the two pure endpoints would have to be opposite but both contain \(k\). Thus one endpoint is a multiple \(\gamma z\), the other pure, say on \(P\), with \(k\in P\), and \(w\) is mixed: \(w_Q=\gamma v/2\ne0\) and \(w_k=(1+\rho)q_k/2\ne0\) on \(P\). In particular \(Z>I\). If \(q=\gamma z\), then \(p_P=\rho\gamma u\) by the mixed projection calculation for \(w\) and the identity at \(k\). This would give a coefficient \((1+\rho)\gamma/2\) in \(w\), exceeding the same-level bound. Therefore \(p=\gamma z\) and \(q_P=\gamma u/\rho\). In (K6) it is \(q\) that is the low endpoint.
+
+Fold to \(P\) and choose a maximum-level \(k'\) of \(u\). The new ratio at \(k'\) is \(2\rho\), since \(p'=2\gamma T\), \(q'_P=\gamma u/\rho\). Both profiles at \(k'\) required in (K5) are available; use \(p'\) itself as the dominant shadow, whose extra set is empty. In (K6) the low endpoint is unchanged, and the common top of \(w\) is shared because \(Z>I\). The center \(w'\) is dominant at \(Z\) by substitution. Now \(J_{2\rho}(p',q';k')\) is entirely on \(W\), so its code cannot contain \(k'\). Hence \(\zeta\) is coded by \(p'-q'\), which transfers since \(p-q\) contained both full private parts. This explains the family of ratios, not just the initial ratio two.
+
+\emph{Cross preservation for (K5).} If \(Z\le i\) the two dominant values are old. A single endpoint in the fan forces the other endpoint and \(w\) to be pure opposite sides; \(\zeta\) is shared and \(p-q\) has both private parts. If both endpoints involve the fan, their signed multipliers must be opposite in sign to cancel on at least one side since \(w\) is pure, while both private components of each have the same sign in the coefficient convention of \S5. Thus the matching nonzero coordinate \(\zeta\) is shared and \(p-q\) again contains both full private parts.
+
+If \(K\le i<Z\) and some new value occurs, \(\zeta\) is in \(P\). A mixed endpoint has private form \((\gamma u,\gamma t v)\) with \(t>0\). If just one endpoint is mixed then \(w\) is also mixed, and all three \(P\) projections agree by their value at \(\zeta\). If both are mixed the two \(P\) projections agree directly. Thus \(k\) is not in \(P\). It cannot be in \(Q\) since the shadow is dominant at \(K\le i\) and has \(\zeta\) in \(P\). Consequently \(k\) is shared. As \(K\le R(W)\), the high portion of \(J_\rho\) contains the coding pair from \S5, coding \(k\).
+
+If \(i<K<Z\), whenever any main endpoint is mixed, \(k,\zeta\) are in \(P\) by the private form. If both endpoints are mixed their \(P\) projections coincide. If only one is mixed then \(w\) is mixed, so the \(P\) projections still coincide. Both conclusions contradict the ratio at \(k\). A mixed shadow with old endpoints has its full earlier private part outside their supports, and \(k\) in \(P\). This violates the rank test on the extra support. All remaining occurrences with zero \(Q\) projection project back to old proofs by \S5.
+
+\emph{Cross preservation for (K6).} If \(Z\le i\) the center \(w\) is old. A mixed ordinary endpoint cannot have the low endpoint carry a nonzero contribution from the later private side, because its earlier private part is present in full while the low endpoint has bounded rank. More precisely the common top of \(w\) and the ordinary endpoint is on \(P\), so \(w\) is pure \(P\); the low endpoint then contains the full \(Q\) part and no \(P\) part. On \(Q\) the endpoint projections are opposite, so neither the equality nor the positive ratio can occur there. Thus \(\zeta,k\) are shared and \(J_\rho\) contains the coding pair of \S5 above \(K\). If \(Z>i\), a mixed \(w\) and mixed ordinary endpoint have proportional \(P\) projections fixed equal by \(\zeta\), whereas at the top the ordinary endpoint would have to be twice \(w\). If exactly one is mixed then the low endpoint contains both the full early private part and \(\zeta\) in \(P\), impossible by the rank bound. As usual any zero-projection derivations are old.
+
+\subsection{The actual support guards (K1), (K2)}\label{sec:the-actual-support-guards-k1-k2}
+
+The aim is the literal support bounds of \S1, not bounds on the auxiliary profiles. In particular, preservation of a profile does not by itself assert preservation of badness. For either test it is enough to take \(\zeta\in\operatorname{supp}w\) with \(\ell(\zeta)>R(B)\) and \(\zeta\notin\operatorname{supp}h\): if \(h_\zeta\ne0\) the claim follows from \(\operatorname{supp}h\subseteq\Gamma(h)\). Call such a \(\zeta\) a missing coordinate. Both tested vectors \(w+h\) and \(w-h\) then agree with \(w\) at \(\zeta\), even when the latter vector is only a low error.
+
+\subsubsection*{Free union and old-pure inheritance}
+
+For a free union, a mixed bad point is impossible: it has a dominant profile at its own top level and such a profile is pure. An old pure point with a private nonzero top coordinate can have anchors \(w+b\) and dangerous difference \(D\) only on its side; therefore all \(b\) also lie there. If the top is shared, \(R(B)<\ell(w)\le R(W)\) prevents the anchor tuple from spanning both private sides. With a nonzero private part of \(w\), an anchor from the other side with a genuine private part would be mixed, impossible. If \(w\in V_W\), all tests of badness take place on whichever side carries \(B\).
+
+For (K1), an old pure \(w\) with nonzero private part and two old endpoints must have both endpoints on its side, by private cancellation. For (K2) an old endpoint on the opposite side with a genuine private contribution would give \(2w-s\) of rank at least \(\ell(w)\): if the top of \(w\) is private it remains present, and otherwise the mixed rank exceeds \(R(W)\). For \(w\in V_W\) the anchor tuple and endpoints might be on opposite sides. Transfer the badness test to the side of the endpoint(s) by weak twinning at the shared top level. The original high-coordinate tests and closure incidences are retained. This proves (K1),(K2) in free unions.
+
+In the same-level singleton amalgam, an old pure \(w\in V_{W\cup P}\) with nonzero \(P\) part can acquire a new anchor \(z\) only if its \(P\) part is \(u\) (orient the signs), since \(B\) cannot cross the sides and must contain the \(Q\) contribution \(v\). The only such anchor shift is \(b_0=z-w\). All other shifts are shared. The dangerous difference has \(P\) part \(r u\), so is old and purely on the \(P\) side. Its coefficient at \(b_0\) is zero by the \(Q\) component. The remaining coefficients sum to \(-r\), so another anchor exists. If the two convex combinations defining the dangerous difference both use \(b_0\), move their equal weights there to that other anchor in both combinations. Deleting \(b_0\) thus gives a nonempty old witness of no larger rank. A new dangerous difference without any new anchor is impossible: if all anchors are old, either they belong to the same old side as \(w\) or \(w\) is shared. In the latter case the full anchor tuple is on one side. The argument for the other side is symmetric.
+
+In the cross amalgam, any bad point whose anchors or dangerous difference involve the new fan has top level \(J\): an anchor \(w+b\) and any dangerous difference \(D\) have exactly the top level of \(w\) since \(R(B)<\ell(w)\). Every such point has a high coordinate in the later private part and cannot be pure earlier. For old pure \(w\) on the later side the only possibility is a new anchor, exactly as in the previous paragraph. A new anchor carries \(t v\) on \(Q\), so the support of \(B\) contains the support of \(v\), including the index \(\alpha\) of \S5. The rank bound forbids every \(P\) contribution to \(B\). Orient \(w_P=u\) and write \(w=y+d\) with \(d\in V_W\). For each \(b\in B\) we have \(d+b=t_b x+(1-t_b)c_b\), \(c_b\in D_{\rm root}\), where \(D_{\rm root}\) is the anchor set called \(D\) in \S5; \(t_b=0\) accounts for an old anchor, \(t_b=1\) requires no \(c_b\). The dangerous difference is old \(P\) because its private projection is \(r u\) with \(0<r<1\). Thus \(\sum e_b t_b=0\), so \(D_{\rm root}\) cannot be empty, since otherwise all \(t_b=1\) and \(\sum e_b=-r\). Replace every occurrence of \(x\) in the shifts by a common \(c_0\in D_{\rm root}\). This keeps the dangerous difference unchanged and all translated anchors in the old table. The new tuple on \(W\) has rank at most \(R(W)<i\le R(B)\). Hence old-pure badness transfers with no loss in the tested coordinates.
+
+\subsubsection*{Same-level insertion: pure bad centers and new endpoints}
+
+For an old pure bad \(w\) and a new (K1) endpoint \(z\), orient signs accordingly. The other endpoint \(s=2w-z\) must be old and on the opposite side: the only alternatives with two new endpoints give \(w\in S\) or \(w=0\). If \(w\) is pure \(P\), this forces \(w_P=u/2\), \(s_Q=-v\). For (K2), the low error \(s=2w-z\) has rank below \(\ell(w)\); again the \(Q\) part \(-v\) forces \(s_P=0\) and \(w_P=u/2\). A missing high coordinate \(\zeta\) of \(w\) outside \(h=z-w\) must be shared. If \(\ell(\zeta)\le R(B_0)\) it is already coded by the two full private parts of \(h\). Otherwise fold \(s\) to \(s'\) on \(P\). Choose \(j\in\operatorname{supp}u\) with \(\ell(j)=I\). Apply (K3) in the first case or (K4) in the second to \[
+A=2w,\qquad B=-2T,\qquad C=-s'=2(T-w).
+\] Here \(A\) is dominant at \(\ell(\zeta)\) by old-pure inheritance and \(B\) dominant at \(I\). The coordinate equations follow from \(w_\zeta=z_\zeta=2m_\zeta\) and \(w_j=u_j/2\). In the low-error case the error keeps its small rank; indeed its opposite full petal showed \(I<\ell(w)\). The alternative \(j\in\Gamma(A-C)\) is impossible since \(A-C\) has no private component. The forward code is valid for \(h\): on shared coordinates \((B-C)/(-2)=2T-w\) agrees with \(h\), and its private support lies in \(u\). This gives the support conclusion.
+
+\subsubsection*{Same-level insertion: genuinely mixed bad points}
+
+A mixed bad \(w\) has, up to exchanging sides and reversing signs, the following very restricted form: \[
+w_P=a u,\qquad w_Q=a v/2,\qquad
+w_\zeta=2a m_\zeta\quad(\ell(\zeta)>R(B),\ \zeta\in W),
+\] where \(a=1\) or \(a=1/r>1\), and \(R(B)\ge I\). Indeed \(B\) is confined to one side, and at least one anchor or the dangerous difference must be new. For the latter assertion, if all are old with \(B\) on \(Q\), every anchor has to be pure \(P\), all \(b_Q=-w_Q\), and the dangerous difference has private projections \(r w_P,2r w_Q\), impossible for an old point. If only the dangerous difference is new, identify these projections with those of \(z\), giving the displayed formula with \(a=1/r\). If a new anchor \(z\) occurs then it is the only anchor by isolation: two anchors differ by rank at most \(R(B)<\ell(w)=\ell(z)\). Hence \(B=\{z-w\}\), and the dangerous difference \(r(2w-z)\) is old pure on the opposite side since \(r<1\). This gives \(a=1\). These computations also show \(R(B)\ge I\) and establish the shared-coordinate formula.
+
+Fix a missing coordinate \(\zeta\) of \(w\) of level above \(R(B)\) in the support test for (K1) or (K2). Thus \(\zeta\) is shared and its level exceeds \(I\). A new endpoint would have to be \(z\) itself, with \(a=1\). But then \(h=z-w\) is the sole low shift in \(B\): (K1) would force \(w\in S\) by (E), and (K2) has \(w-h\) of full top level. Thus no endpoint being tested is new.
+
+In (K1) the two old endpoints must be pure opposite sides. Denote the \(P\) endpoint by \(p\) and the \(Q\) endpoint by \(q\). In (K2) one is old and the other the low error; the low error cannot be mixed, so the same convention applies. Consequently \[
+p_P=2a u,\quad q_Q=a v,\quad p_\zeta=q_\zeta=w_\zeta.
+\] Fold to \(P\), writing primes. The center \(w'\) is dominant at \(\ell(\zeta)\): its badness gave a dominant tree before folding, and the substitution of the old dominant profile \(2T\) at the isolated new leaf is available above \(I\). Pick any maximum-level private \(k\) of \(u\). For (K1) use (K5) with \(p',q'\), \(\rho=2\), and the shadow \(D=2aT\), dominant at \(I\). The shadow extra-support condition holds. A shared coordinate \(\alpha\) present only in \(D\) has \(w_\alpha=0\) but \(z_\alpha\ne0\); the equation \(z=w+b\) or \(z=r w+\sum e_b b\) forces it to occur in \(B\). The latter also contains the twin of \(k\) (or \(k\) itself), and the rank test transfers by full twinning. There are no private extras. For (K2) use (K6) with the folded low error, whose rank is unchanged while the center top is shared and retained. The set \(J_2(p',q';k)\) is entirely shared because \(p'_P=2q'_P\) and \(I\) is the maximum level on \(\operatorname{supp}u\) and on \(\operatorname{supp}v\). The reverse code is impossible. The forward code at \(\zeta\) works for \(h\) since \(p'-q'\) has the same shared support as \(2h\) and its private part is covered by the original full private pair of \(h\).
+
+\subsubsection*{Cross insertion: support guards}
+
+Write \(Z=\ell(\zeta)>R(B)\) for a coordinate of a bad \(w\) missing from the proposed \(h\). An old-pure bad \(w\) reduces to an old test if all endpoints tested are old. If a new endpoint \(s=y+t x+(1-t)b\) occurs with \(w\) pure \(P\), the \(Q\) part of \(h\) is \(tv\). In (K1) a second old endpoint must be pure \(Q\), so \(w_P=u/2\), both private parts occur in \(h\), and \(\zeta\) is shared. Two new endpoints with cancelling \(Q\) projections must have opposite orientation and equal \(t\), so the center is shared and \(h\) again carries both full private parts. In (K2) the \(Q\) part of \(2w-s\) forces the \(P\) part to vanish; hence \(w_P=u/2\) and \(h\) carries the same coding pair. If \(w\) is pure \(Q\), the two-endpoint argument using an old opposite point is symmetric. Two oppositely oriented fan endpoints can cancel their \(P\) parts, but their \(Q\) parts have opposite signs as scalar multiples of \(v\), so the missing coordinate is shared and \(h\) carries both private parts. The one-endpoint low-error case cannot occur for pure \(Q\): the \(P\) part of \(2w-s\) contains \(u\) of level \(J\), and any yet higher top in \(w\) could not cancel. All required shared coordinates are coded.
+
+For a genuinely mixed bad \(w\), its dominant profile at \(Z\) cannot be old-only, since such a profile would be pure. Thus \(Z>i\) by \S5. Every high coordinate \(\zeta\) in question is on \(P\); the mixed profile has earlier projection proportional to \(v\). If no fan generator was involved in its anchor and difference data it would already have a free-union dominant tree, impossible. Orient the signs. If the dangerous difference alone is new and all anchors are old \(P\), the equations give \(w_Q=t v/(2r)\); the full earlier private contribution of each anchor shift prohibits any \(P\) component of any shift. Hence \(w_P=u/r\). If an anchor is new, a dangerous difference cannot also be new by its high coefficient \(r<1\). It is old \(P\). Write \(t_b\) for the parameter of each anchor, zero for an old anchor. Then \(b_Q=t_b v-w_Q\) and \[2r w_Q+\sum e_b t_b v=0.\] Thus \(w_Q\) is a nonzero multiple of \(v\). Some \(b_Q\) is nonzero (otherwise the dangerous difference would retain \(r w_Q\)), forcing every \(b_P=0\) and \(w_P=u\).
+
+In (K1) at least one endpoint is new, since old endpoints agreeing at a nonzero \(P\) coordinate are both on \(P\). Equality at \(\zeta\) forces \(w_P=u\); both endpoints are then in the full convex fan, including any old endpoint \(y+b\) with \(b\) shared. This would put \(w\) in \(S\). In (K2) the error \(2w-s\) has nonzero \(P\) contribution at \(\zeta\). A nonzero \(Q\) contribution would be a nonzero multiple of \(v\) of prohibitive cross rank. A zero \(Q\) contribution requires \(s\) new, hence \(w_P=u\), and the error retains \(u\) at level \(J=\ell(w)\), again impossible.
+
+\subsection{The table class and exact restrictions}\label{sec:the-table-class-and-exact-restrictions}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Type space.} On each finite support use tables which are finite unions of rational polyhedral sets (equalities and weak and strict linear inequalities over \(\mathbb Q\)). The possible tables on a fixed ordered support size form a countable set. Restriction, coordinate relabeling, finite union, intersections with affine subspaces, and singleton insertions stay in this class. For the fan, describe each piece \(A b\le c,\ A'b<c'\) of the root anchor set by the perspective \(d=(1-t)b\) with \(0\le t<1\), \(A d\le(1-t)c,\ A'd<(1-t)c'\), and insert the endpoint \(t=1\) separately. Projecting finitely many rational linear inequalities preserves this class by interval elimination: each eliminated coordinate has finitely many lower and upper rational bounds, and existence of a rational point is exactly the pairwise comparison of those bounds, strict when either endpoint is strict. Thus the apparent product of parameters introduces no uncountable family of table types.
+\item
+  \emph{Empty-coordinate extensions.} Keeping \(S\) unchanged on a larger support, with no new member, preserves all guards. Profile values are old. If all old anchors \(w+b\) and the old dangerous \(D\) have zero projection to the added coordinates, each \(b\) has projection \(-w_{\rm new}\), so \(D\) has projection \(2r w_{\rm new}=0\). Thus \(w\) and every \(b\) are old; testing endpoints or errors adds no new coordinates. Consequently the dense requirement to include any finite set of coordinates needs no special marker choices.
+\item
+  \emph{Finitary tests.} Restrictions of a valid table to an old coordinate subspace remain valid when levels, matrix labels, and closure incidences are inherited. Any violation of the listed conditions has finite witness data: in particular a finite profile tree, finite tuple and finitely many rational coefficients suffice. This records the finite geometry only; existence of the simultaneous labels, cardinal preservation, and extraction from all forcing names are independent obligations.
+\end{itemize}
+
+In each amalgam every genuinely inserted point meets both private sets. Thus neither old span acquires a new point. Together with \S\S3--8, the preceding checks prove all three assertions of the finite amalgamation theorem. The only strong cross-rank inequality needed in the fan proof is the one in \S5 for a specified coordinate of \(v\) against every private \(P\) coordinate.
+\end{proof}
+
+\section{Excluding all large avoiding sets}\label{part:III}
+
+\subsection{The forcing and the generic table}\label{sec:the-forcing-and-the-generic-table}
+
+Work in the model of Part~\ref{part:I} with \(V=\mathbb Q^{(\lambda)}\). A condition consists of a finite coordinate support \(B\) and a table on all of \(V_B\) as in Part~\ref{part:II}: a semilinear, symmetric, sum-free set satisfying (E) and (K1)--(K6). The order enlarges supports and preserves the table on the whole old span, including every negative membership decision. The empty support with empty table is a condition. The dense requirement to include any finite support follows by the empty-coordinate extension in Part~\ref{part:II}, \S9.
+
+The generic union is a set \(S\subseteq V\). A failure of symmetry, of sum-freeness or of (E) involves finitely many vectors and would already appear in one condition, by directedness and exact restriction. This argument includes a sum with equal summands. We do not claim that the entire union is given by one semilinear description.
+
+\subsection{Cardinal preservation and the names argument}\label{sec:cardinal-preservation-and-the-names-argument}
+
+\begin{proposition}\label{prop:noavoid}
+The forcing just defined preserves cardinals and \(\mathfrak c=\lambda\). Its generic set is symmetric and sum-free, and no subset of \(V\) of size \(\lambda\) avoids it.
+\end{proposition}
+\begin{proof}
+This forcing is ccc. In an uncountable family thin to an uncountable \(\Delta\)-system of finite supports with shared root \(W\); thin again to a common table type, rational-coordinate order type, closure incidences \(\alpha\in\Gamma(H)\) on all subsets of the finite support, and the relative order/equality type of all individual levels and pair matrix values, retaining actual ordinals for those \(\le R(W)\). These are countably many choices. Apply (U) to private supports at bound \(R(W)\) (use bound 0 for an empty root). Empty private supports correspond to equal tables. The free union is a common extension. Thus the resulting generic table is total, symmetric and sum-free, with no collapsed cardinals. Its forcing size is at most \(\lambda\); ccc nice names and \(\lambda^\omega=\lambda\) preserve \(\mathfrak c=\lambda\).
+
+Suppose a condition forces an avoiding set of size \(\lambda\). There are \(\lambda\) distinct ground-model rational vectors \(T\) with individual extensions forcing membership. Indeed these forceable vectors form a ground set containing every possible member, by absoluteness of finite rational vectors and the truth lemma. If the ground set had size below \(\lambda\), it could not contain a set of size \(\lambda\) since cardinals are preserved. We do not assert that the individual extensions are all compatible. Include the support of each \(T\) in its deciding finite table. Since the forced set avoids \(S\), those tables omit \(T\) and \(2T\).
+
+Use groups indexed by \(j<\omega_1\) of cofinally increasing sizes \(\nu_j\). In each group use a \(\Delta\)-system of \(\nu_j\) finite supports with group root \(B_j\), thinned to a common full twin type, including the vector coefficients, all internal matrix values and levels (only \(\omega_1\) choices), and all finite closure incidences. A petal is the support outside \(B_j\). The tested vector has nonzero petal part after discarding countably many possibilities confined to \(B_j\). At stage \(j\) remove petals meeting earlier supports, of total size \(<\nu_j\), and petals meeting any coordinate of level \(\le j\), only \(\theta_j\) indices. After all stages discard in each group petals meeting any other group root, at most \(\aleph_1\) petals per group. Thus all petals are disjoint from one another and all group roots.
+
+Thin the group roots to an uncountable \(\Delta\)-system with global root \(W\). Thin again to common weak-twin data as in the ccc argument, including the vector coefficients, root and petal positions. This costs only countably many choices. For clarity coordinates can be indexed by a fixed finite list with distinguished root positions, not by an order type in \(\lambda\); all tests are coordinate-equivariant with the stated incidence and rank data. Take a cofinal subsequence with every varying petal above \(R(W)\) and all values and levels of earlier groups. This follows from the lower bound \(j\) on every varying coordinate, since only countably many earlier groups occur at each step with finitely many ranks per group. Each test vector thus has a nonzero private part, including a varying coordinate above \(R(W)\), even when its highest coordinate lies in the group root.
+
+For each selected vector \(T\), let \(S_T\) denote its deciding finite table. The affine tag set \(D=\{b\in V_W:T+b\in S_T\}\) is now common to the groups. Fix \(i\) so large that \(\theta_i\) contains \(W\) and all coordinates of levels at most \(R(W)\). Discard initial groups to ensure each remaining one has at least \(\nu_i\) petals.
+
+\begin{itemize}
+\tightlist
+\item
+  If a remaining \(T\) is bad over any finite tuple \(B_0\) from \(D\), its whole group has that property. The rank of the tuple is at most \(R(W)\), below the maximum varying level \(I\). Remove petals meeting \(\Gamma(B_j)\), costing at most \(\aleph_1\) in that group. By (FU) choose two petals coding \(W\), \textbf{and all coordinates of \(B_j\) of levels at most \(R(W)\)}, at each cross pair, with all cross matrix entries above every old level and rank. The set to code is finite and contained in \(\theta_i\). Relative to the same-group root \(B_j\) these are the required full twins. The singleton lemma inserts \(T+T'\) into the common extension, a contradiction.
+\item
+  Otherwise all remaining tests are nonbad over every finite tuple from \(D\). Thin each remaining family of petals to size \(\nu_i\) and use Part~\ref{part:I}, \S4 with private roots \(R_j=B_j\setminus W\), varying petals as above, \(\delta_*=R(W)\) (or zero) and group thresholds the maxima of all old levels and matrix entries and \(\delta_*\). These thresholds increase strictly by the earlier cofinal thinning, so the later group's threshold strictly exceeds the earlier one and bounds both groups' coordinate levels. For the earlier point \(x\) and later \(y\), \(R(W)<\ell(x)<\ell(y)\), and the common root components agree. Every pair consisting of one varying coordinate from each group codes \(W\), with its two indices above \(R(W)\). All cross entries exceed \(R(W)\); the early varying part against the entire late private part has entries above all old levels and ranks. The cross-fan lemma inserts \(x+y\), again a contradiction.
+\end{itemize}
+
+In the final extension, both \(\mathbb R\) and \(\mathbb Q^{(\lambda)}\) have rational dimension \(\lambda\) because a vector space of infinite dimension over a countable field has cardinality the maximum of that dimension and \(\aleph_0\). A rational linear isomorphism consequently transfers the set and the nonexistence assertion. This proves the avoidance part of Theorem~\ref{thm:trace}.
+\end{proof}
+
+\section{Prescribing rational traces}\label{part:IV}
+
+In this part we establish the trace assertions of Theorem~\ref{thm:trace} and the finite-configuration criterion of Corollary~\ref{cor:pattern}. Work in the final extension on \(V=\mathbb Q^{(\lambda)}\) before transferring by the linear isomorphism of Part~\ref{part:III}. For a rational subspace \(W\) the trace with representative \(x\) is \(C_x=(S-x)\cap W\). Two representatives of one coset give translates inside \(W\). When we count cosets realizing \(C\), we require that each have some representative giving exactly \(C\).
+
+\subsection{Traces at a prescribed height}\label{sec:traces-at-a-prescribed-height}
+
+\begin{theorem}[Height classification]\label{thm:height}
+Let \(D\) be a finite coordinate set, \(W=V_D\), and write \(h(D)\) for the maximum coordinate level in \(D\) (bottom value \(-1\) for \(\varnothing\)). Represent each coset of \(W\) by the unique \(x\) supported outside \(D\), and put \[
+C_x=\{w\in W:x+w\in S\}.
+\] Fix an ordinal \(h(D)<H<\omega_1\). At height \(\ell(x)=H\) the traces \(C_x\) are \textbf{precisely} the following sets \(C\subseteq W\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(C\) is a finite union of rational polyhedral sets (equalities, strict and weak linear inequalities allowed).
+\item
+  \((C-C)\cap S=\varnothing\).
+\item
+  Whenever \(c,c'\in C\) have \(R(c-c')<H\), their whole rational closed segment lies in \(C\).
+\end{enumerate}
+
+Each such \(C\) occurs on exactly \(\theta_H\) cosets of height \(H\). In particular for all \(H>R(D)\), the possible traces are exactly the \textbf{rationally convex semilinear} sets satisfying (2), including the empty set and unbounded sets. Each occurs on \(\lambda\) distinct affine copies of \(W\) over all these heights.
+\end{theorem}
+
+\begin{proof}
+
+The intersection with \(x+W\) is decided in full by a condition whose support contains \(D\cup\operatorname{supp}x\). Its trace has (1) by affine restriction and (2) by sum-freeness: a difference in \(S\) would add to one endpoint in \(S\) to give the other. Since \(x\) has a coordinate of height \(H\) outside \(D\), the endpoints \(x+c,x+c'\) both have height \(H\); (E) gives (3). There are at most \(\theta_H\) possible representatives of height \(H\).
+
+Conversely, fix a finite rational description of \(C\) and work below a condition covering \(D\) for which (2) and (3) hold. This suffices even if \(C\) is specified in the final extension: \(D\) and the description consist of finitely many ordinals and rational numbers, and \(C-C\) is contained in the already decided span \(V_D\). Given an arbitrary strengthening with support \(B\supseteq D\) and any \(\eta<\theta_H\), find fresh coordinates \(\alpha,\beta>\eta\) of height exactly \(H\) such that \[
+ M(\alpha,\beta)>\max(H,h(B)),\qquad D\subseteq\Gamma(\{\alpha,\beta\}).
+\] If \(D\ne\varnothing\), put \(i=h(D)\), so \(D\subseteq\theta_i\). Apply (FU) to \(\nu_i\) singleton indices of level \(H\) above \(\eta\) outside \(B\). Such a family exists: the coordinates of level \(H\) are the final interval \([\sup_{j<H}\theta_j,\theta_H)\), of size \(\theta_H>\nu_i\) since \(H>i\). For \(D=\varnothing\) use (U). Only the pair label has to exceed all current heights; the prescribed level \(H\) need not exceed \(h(B)\).
+
+Put \(d=e_\alpha+e_\beta\). On the enlarged span take the old table together with exactly the two pieces \(\pm(d+C)\). The result is semilinear. The old span acquires no new points, and \(d+W\) intersects the new table in exactly \(d+C\), because the two fresh coefficients are both \(1\) there and both \(-1\) in the opposite piece. For \(C=\varnothing\) use the empty-coordinate extension from Part~\ref{part:II}, \S9. Otherwise we verify the guards:
+
+\begin{itemize}
+\tightlist
+\item
+  In a zero-sum triple involving new points the fresh coefficients force exactly two with opposite orientations; the old third point would belong to \(C-C\). For (E), every old/new difference and every difference between opposite new pieces retains both fresh coordinates. Their pair rank exceeds every endpoint height. Within a piece (3) suffices.
+\item
+  Every profile with a nonzero coordinate at or above its own threshold \(L\) that uses a new generator has \(L\le H\). Agreement at the two fresh coordinates forces all its normalized generators to be new with one common sign and scale. Its value has form \(a(d+b)\) with \(a\ne0\) and \(b\in\operatorname{aff}_{\mathbb Q}(C)\subseteq W\). A signed affine leaf preserves this form, and convex mixing at an internal node does too, since the fresh coefficients fix \(a\) throughout the tree. It cannot be dominant. Hence every relevant dominant profile is old.
+\item
+  Every bad center has a dominant profile at its top and so is old. A new anchor would force both fresh coordinates into its low tuple, violating the rank inequality. Thus its translated anchors, shifts and dangerous difference are old; it was already bad. For (K1), if one endpoint is new both must be new, their fresh parts cancelling. The center belongs to \(W\) and the half-difference has both fresh coordinates. Therefore \(\Gamma\) of the half-difference contains the entire center support. The (K2) low error would retain the two fresh coordinates and is impossible.
+\item
+  In (K3) and (K4) the two dominant vectors are old, so their negative sum is old. Its required ordinary profile in (K3) cannot use a new generator by the profile calculation, since the value has a nonzero tested coordinate. In (K5) the center and shadow are old. If one ordinary endpoint has a new occurrence, cancellation of fresh coefficients forces the other to have one as well. The center then belongs to \(W\) and \(p-q\) retains both fresh coordinates, so \(\zeta\in D\subseteq\Gamma(p-q)\). In (K6) a new ordinary endpoint would again make the residual rank prohibitive.
+\end{itemize}
+
+This constructs an exact extension by a valid table. For each \(\eta<\theta_H\) we have a dense requirement, below the condition on \(W\), giving such a representative supported above \(\eta\). In the generic extension the union of the supports of these representatives is unbounded in \(\theta_H\). Since \(\theta_H\) remains regular and each representative has finite support, there are at least \(\theta_H\) distinct representatives. They are supported outside \(D\) and so represent distinct cosets. This proves the height classification.
+
+When \(H>R(D)\) every difference in \(W\) has rank below \(H\), and (3) is exactly rational convexity. Taking the supremum of the cardinalities \(\theta_H\) over these \(H\) gives \(\lambda\).
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:trace}]
+Now let \(W\) be any finite-dimensional rational subspace, and let \(D\) be the union of the supports of a rational basis of \(W\). Thus \(W\subseteq V_D\), and the rational linear inclusion carries semilinear subsets of \(W\) to semilinear subsets of \(V_D\), by linear elimination as in Part~\ref{part:II}, \S9. Restrictions of semilinear sets are semilinear as well, so every affine trace on \(W\) is semilinear, at any height.
+
+If \(\ell(x)=H>h(D)\), this height is unchanged by adding a vector of \(W\). Conditions (1)--(3) follow exactly as before. Conversely any such \(C\subseteq W\), viewed as a subset of \(V_D\), satisfies the same three tests there. Each of the \(\theta_H\) representatives realizing it on \(V_D\) realizes it on \(W\), and distinct \(V_D\)-cosets give distinct \(W\)-cosets. The cardinal upper bound is unchanged. Thus the classification also holds at these heights for general \(W\), with the representative convention stated above.
+
+For \(D\ne\varnothing\) the cosets not covered by the rationally convex regime have representatives of height at most \(R(D)\), of which there are at most \(\theta_{R(D)}<\lambda\). If \(D=\varnothing\), every trace on the zero space is convex. Every rationally convex semilinear \(C\) satisfying (2), including the empty set, occurs on \(\lambda\) distinct cosets. The rational linear isomorphism of Part~\ref{part:III} preserves differences, convex combinations, cosets and semilinearity in finite dimensions. This proves Theorem~\ref{thm:trace}.
+\end{proof}
+
+\subsection{Finite configurations}\label{sec:finite-configurations}
+
+\begin{proof}[Proof of Corollary~\ref{cor:pattern}]
+For a nonempty finite \(T\subseteq V\) write \(P=\operatorname{conv}_{\mathbb Q}(T)\). We claim \[
+|\{x:x+T\subseteq S\}|=\lambda
+\quad\Longleftrightarrow\quad
+(P-P)\cap S=\varnothing.
+\] Choose \(t_0\in T\) and let \(D\) be the union of the supports of \(T-t_0\). If \((P-P)\cap S=\varnothing\), the set \(C=P-t_0\subseteq V_D\) is rationally convex and semilinear: it is the linear image of the rational simplex of coefficients on the finite set \(T-t_0\). It satisfies \(C-C=P-P\), so the trace theorem supplies \(\lambda\) distinct representatives \(d\) with \(d+C\subseteq S\). Each gives the translate \((d-t_0)+T\subseteq S\).
+
+Conversely, if \(x+T\subseteq S\) and \(\ell(x+t_0)>R(D)\), each successive rational interpolation in \(x+P\) uses a difference supported in \(D\) and leaves a higher coordinate of \(x+t_0\) unchanged. Thus (E) gives \(x+P\subseteq S\), and sum-freeness implies \((P-P)\cap S=\varnothing\). When \(D\ne\varnothing\), failure of the right-hand condition therefore bounds the number of translates by \(\theta_{R(D)}<\lambda\). When \(D=\varnothing\), the right-hand condition holds since \(P-P=\{0\}\). This proves Corollary~\ref{cor:pattern} after linear transfer.
+\end{proof}
+
+\subsection{A comparison with the earlier dyadic construction}\label{sec:a-comparison-with-the-earlier-dyadic-construction}
+
+We use the notation of \cite[\S\S2 and 4]{Neroli} only in this section. The distinction concerns his \textbf{particular generic set}, not the possibility of adapting his proof. Write \(\kappa\) for the size of the prepared space. For every finite nonempty \(T\), let \(C_{\rm dy}(T)\) be the set of convex combinations of the points of \(T\) with nonnegative dyadic coefficients summing to one.
+
+\begin{proof}[Proof of Proposition~\ref{prop:dyadic}]
+We recall the specific features needed from the earlier construction. Its coordinate heights \(h\), finite ranks \(\rho\) and pair codes \(F\) play roles similar to \(\ell,R,\Gamma\) above. Its local tables are called spectra. A spectrum is admissible when it is symmetric and sum-free and satisfies the midpoint counterpart of (E). It is a condition if it stays admissible through all finite histories of two prescribed operations on copies. Operation (I) takes a free union. Operation (II) adds the two signs of the sum of corresponding witness centers in the two copies. A witness at \(p\) has an active coordinate \(j\) (required to be private when selected for operation (II)), low offsets \(U\) of rank below \(h(j)\), anchors \(p+u\) and a dangerous difference \(d\) from the dyadic hull. Its test points are those anchors and \(d\). By Neroli's Lemma 4.3 every test point contains \(j\), the test points together carry the support of the whole witness, and up to sign \[d=cp+\sum_{u\in U}\gamma_u u,\qquad 0<c<1.\] Operation (II) requires the common root to contain every support coordinate of height at most \(\rho(U)\). For both operations the pair code of the shared root must miss the private coordinates. An isomorphism of copies preserves internal code incidences and height comparisons. The following extension argument uses those requirements throughout the copy history.
+
+Given a condition \((E,S_0)\) and a set \(C\subseteq V_E\) closed under midpoints, expressible by the syntax of Neroli's \S4.1, and satisfying \((C-C)\cap S_0=\varnothing\), choose two fresh coordinates \(\beta,\gamma\) higher than every coordinate of \(E\) with \(E\subseteq F(\{\beta,\gamma\})\). They may be chosen in any predetermined pool of \(\kappa\) coordinates, by (D3) on two disjoint families of singleton blocks in the pool above both height bounds. Put \(z=e_\beta+e_\gamma\) and set \[
+S_1=S_0\cup(z+C)\cup-(z+C).
+\] This has the earlier finite-expression syntax. The extension is exact. Projecting to \(\beta\), a zero-sum triple touching the new part would need two opposite new signs and one old point, putting a point of \(S_0\) in \(C-C\). Pairs with only one new point and pairs with opposite new signs retain a highest fresh coordinate in their difference; equal new signs use dyadic convexity. Thus the table starts admissible.
+
+Mark \(\beta,\gamma\) as fresh sources and all remaining coordinates as old. Copy these auxiliary marks along each history, agreeing on the shared root. They do not impose a restriction on the types of copies. Inductively the spectrum restricted to the old coordinates arises by a legal sequence starting from \((E,S_0)\), up to relabeling. Every point involving a fresh source is a transported copy of an original new point: it has two fresh positions, of coefficient \(\pm1\), above every old position in that point. Every old position in that point belongs to the pair code of the two fresh positions.
+
+No witness in an admissible stage can involve a fresh test point. Indeed, let \(b\) be a highest fresh coordinate in such a point. Since \(j\) occurs in every test point, \(h(b)\ge h(j)\), and \(\rho(U)<h(j)\) makes all the offsets vanish there. The anchors then have coefficient \(p_b\) and the oriented dangerous difference has coefficient \(cp_b\). Both are nonzero, so both would have absolute value one. This contradicts \(0<c<1\). The witness support statement therefore puts every witness entirely on old coordinates.
+
+Deleting fresh coordinates now restricts (I) to (I) or a relabeling and (II) to a legal (II) with the same witness and private active coordinate. The cutoffs, the relevant cross-rank inequalities and the root condition survive restriction. No new point of (II) uses a fresh position. There is no first failure of admissibility: (I) preserves it by Neroli's Lemma 4.6. For (II), either obstruction in that lemma requires that \(p+r\) belongs to the spectrum for some root vector \(r\). If \(r\) uses a fresh position, \(p+r\) must contain a fresh pair with both positions in the root \(J\), since \(p\) is old. It also contains the private old coordinate \(j\). Thus \(j\in F(J)\), impossible. With no fresh position in \(r\), the same obstruction would already invalidate the restricted old operation, contrary to durability of the original condition. This proves the induction and validates the extension.
+
+Partition the coordinates into \(\kappa\) disjoint pools each of size \(\kappa\). Specialize to \(C=C_{\rm dy}(T)\), an allowed set. For each pool first cover the support of \(T\) by Neroli's Lemma 4.5, deciding the whole of \(C-C\); the extension just proved gives a dense choice between a hit on \(C-C\) and a translate of \(T\) using that pool. In the absence of a hit there are \(\kappa\) distinct translates. Conversely, for every \(x\) with \(h(x)>\rho(T)\) the midpoint rule puts \(x+C\) in \(S\) whenever \(x+T\subseteq S\). Thus \(C-C\) misses \(S\). Fewer than \(\kappa\) vectors have height at most \(\rho(T)\), proving necessity.
+
+The same argument with a single fresh coordinate \(a\) allows insertion of the two points \(\pm e_a\) alone. The witness argument is unchanged, and \(p+r\) cannot be a fresh point because it contains the private old \(j\). Disjoint pools therefore yield \(\kappa\) independent coordinate vectors \(t\) with \(S\cap\mathbb Qt=\{\pm t\}\). For odd \(m\ge3\), the dyadic difference hull of \(\{0,mt\}\) consists of \(qmt\) for dyadic \(q\in[-1,1]\) and misses \(S\), as \(\pm1/m\) is not dyadic. The rational difference hull contains \(t\). This proves the proposition.
+\end{proof}
+
+\emph{Whole lines in the first two constructions.} In either forcing one can first pad a condition by an unused coordinate \(v=e_a\) with no new positive points. Since \(0\notin S\), this fixes \(S\cap\mathbb Qv=\varnothing\). Put \(C=\mathbb Qv\). In the dyadic forcing this is an allowed set: Neroli~\cite[\S4.1, pp.~8--9]{Neroli} starts with whole rational coordinate spaces and permits rational affine images, so use the map \(q\mapsto qv\) on \(\mathbb Q\). The line is closed under midpoints and \(C-C=C\). The marker extension just proved applies without change: the marker argument never required \(C\) to be bounded or finitely generated as a hull. For Neroli's forcing, markers chosen from disjoint pools give \(\kappa\) distinct cosets modulo \(\mathbb Qv\) because they are supported off \(v\). For the unrestricted rational forcing apply Part~\ref{part:IV}, \S1 directly to \(C=\mathbb Qv\). In both constructions each of the resulting cosets contains \(z+\mathbb Zv\), an infinite intersection with a coset of a cyclic subgroup. Equivalently, the finitely generated group \(\mathbb Zz+\mathbb Zv\) meets \(S\) infinitely often.
+
+\subsection{A separate bounded variant}\label{sec:a-separate-bounded-variant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bounded}]
+Restrict the final forcing from the outset to tables that are finite unions of convex hulls of finite rational vertex sets, including the empty table. A polytope here is the rational part of a closed bounded convex polytope with rational vertices. We check closure under the required operations instead of assuming that the restricted forcing inherits the countable chain condition.
+
+\emph{Rational slicing.} For a hull with vertices \(v_i\) and a slice \(Ax=b\), the barycentric weights satisfy \(\lambda_i\ge0\), \(\sum_i\lambda_i=1\), \(\sum_i\lambda_i Av_i=b\). If the columns \((1,Av_i)\) on the support of a rational solution are dependent, choose a nonzero rational kernel vector \(r\) there. It has both signs. Travel in the two directions \(\pm r\) to the first zero weight in the current support. Both travel times are positive rational numbers, and the initial solution is a rational convex combination of the two endpoints. Induct on support size. Independent column subsets admit at most one solution each, hence yield only finitely many possible endpoints. Their images under \(\lambda\mapsto\sum_i\lambda_i v_i\) generate the slice. Only affine embeddings need be inverted, not arbitrary affine maps.
+
+\emph{Extensions.} Padding sets all extra coordinates to zero. Free union preserves both spans because the tables agree on their intersection. The added singleton pair meets both private sides. In a cross fan, the tag set \(D\) is an affine slice translated to the common root. It is rationally convex by (E) at the common high coordinate. Thus the hull of \(D\cup\{x\}\) is generated by the collected vertices and \(x\), also for \(D=\varnothing\). A positive coefficient on \(x\) gives both private components, while coefficient zero returns only the old boundary. Hence every extension used for the chain condition or for the names argument stays bounded. This verifies compatibility directly rather than inferring a chain condition for an arbitrary suborder. The number of possible table types in each fixed finite dimension is still countable. Thus the selection, chain condition and argument for arbitrary names in Parts I--III apply to this forcing as well. The realization argument of \S1 for a prescribed rational polytope uses only its two translated copies, and the necessity argument in \S2 is unchanged. Hence Corollary~\ref{cor:pattern} still holds.
+
+\emph{Lattice bound.} For a fixed coset \(a+H\), put the supports of \(a\) and a finite generating list of \(H\) into one finite coordinate set \(E\). An exact restriction decides the trace on that span. Clear the finitely many denominators with an integer \(N>0\). The coset then lies in \(N^{-1}\mathbb Z^E\), whereas the trace lies in a box \([-M,M]^E\). Their intersection has at most \((2\lfloor NM\rfloor+1)^{|E|}\) points. This is a coordinate argument; the subgroup may be dense in the usual topology after transfer to the real line.
+
+The bound is \textbf{per coset}. Padding again gives \(v\ne0\) with \(\mathbb Qv\cap S=\varnothing\). Every finite progression \(\{0,v,\ldots,nv\}\) has continuum many translates in \(S\) by Corollary~\ref{cor:pattern}, so no bound works across all cosets of \(\mathbb Zv\). The same test for \(\{0,v\}\) and (E) at a sufficiently high translate yield an entire rational interval in a coset of \(\mathbb Qv\). Thus even a rank-one subgroup need not have finite traces unless the finite generation hypothesis is retained.
+\end{proof}
+
+\emph{Comparison.} Consider two properties of a generic set: that fewer than continuum many translations of \(\{0,3t\}\) lie in it for every member \(t\), and that each coset of every finitely generated subgroup meets it finitely. Both are invariant under additive isomorphisms. Among these specified generic predicates, Neroli's fails both tests, the unrestricted rational generic satisfies only the first, and the bounded rational generic satisfies both. These distinctions concern predicates in their respective extensions, not the consistency strengths or the potential of other adaptations of the methods.
+
+\section{The regular case}\label{part:V}
+
+We include the regular case to make the positive direction explicit. The argument uses the scale comparisons of Dominik-O22~\cite{Dominik}. See also Davis and OpenAI Codex~\cite{Davis}.
+
+\begin{theorem}[Regular-cardinal case]\label{thm:regular}
+Let \(V\) be a rational vector space of regular uncountable size \(\kappa\), and let \(S\subseteq V\) be sum-free, doubles included. There exists a subset \(A\) of \(V\) of cardinality \(\kappa\) with \((A\cup(A+A))\cap S=\varnothing\).
+\end{theorem}
+\begin{proof}
+Assume no \(A\) of size \(\kappa\) avoids \(S\) along with \(A+A\). Call a set large if it has size \(\kappa\). Each \(y\) outside \(S\) with \(2y\notin S\) is eligible. On any large set \(Y\) of eligible points, some \(y\in Y\) has \(\kappa\) neighbors in \(Y\) under \(y+y'\in S\): otherwise greedily selecting \(\kappa\) independent points works, by regularity. In particular \(S\) is large, since otherwise the eligible points are large and each degree is at most \(|S|\).
+
+Write \(P(p,u)\) if \(p(x+u)\in S\) on a retained large domain of \(x\); we pass to large subsets finitely many times. At any nonzero rational scale \(p\) and prescribed \(u\), we can impose \[P(p,u),\qquad P(2p,u),\quad\text{or}\quad P(p,2u+z)\] with \(z\) an actual member of the preceding domain in the last case: partition on eligibility and apply the neighbor observation. In particular we may obtain some \(P(p,w)\) or \(P(2p,w)\).
+
+Two conditions at the same scale \(p\) and offsets \(u,v\) allow the condition at their midpoint. Otherwise a large set would map injectively into \(\{a\notin S:a\pm p(u-v)/2\in S\}\), an avoiding set since sums in it are sums of two \(S\)-points. By iteration we can use any specified dyadic fraction \(t\in[0,1]\), implying \(tp(u-v)\notin S\) by subtraction.
+
+From \(P(p,u),P(q,v)\) with \(q/p\) positive dyadic at most one, we can impose \(P(p,m)\) or \(P(2p,m)\) at \(m=(u+v)/2\). Indeed the third outcome at \(m\) would put offset \(u+v+z\) at slope \(p\); subtracting \(u\) and using \(t=q/p\) gives \(q(v+z)\notin S\), impossible.
+
+The rule holds also for \((p,q)=(1,2),(1,3),(1,5)\). To see this, any \(P(1,b),P(1,c)\) permit their midpoint as well. Choose \(P(L,w)\) with \(L=32\) or \(64\) and apply the proved rule at that slope against all three offsets. Two outputs have equal slope \(K=L\) or \(2L\) and offset difference \((b-c)/j\) for \(j=2\) or \(4\). Thus \(q(b-c)\notin S\) using \(t=qj/K\). This excludes the third outcome exactly as before.
+
+Start on \(x\in S\). For \(q\in\{2,3,5\}\) and any \(s\in S\), \(P(q,s)\) is impossible. It and \(P(1,0)\) would give a condition at \(s/2\) at scale \(1\) or \(2\). Take \(P(L,w)\) with \(L=8\) or \(16\) and apply the rule at that slope against these three offsets \(0,s/2,s\). Their output scales are \(L,2L\), so two equal-scale outputs with difference \(s/j\), \(j=2\) or \(4\), exclude \(s\in S\).
+
+Finally at each \(x\in S\) some \(qx\) for \(q=2,3,5\) is eligible. Indeed \(2x\notin S\). If \(4x\in S\), then \(3x\notin S\). If also \(6x\in S\), then \(5x\notin S\) and \(10x=4x+6x\notin S\). Choose a common \(q\) on a large subset and apply the neighbor observation to its \(q\)-image. This gives \(P(q,s)\) for an actual \(s\) from that subset, the contradiction.
+\end{proof}
+
+Under CH, \(|\mathbb R|=\aleph_1\) is regular, so this supplies the positive side for the exact problem in ZFC + CH. The first neighbor observation uses regularity, and nothing here transfers it to the singular case.
+
+\section*{Relative consistency}
+
+The positive side follows already from ZFC with CH. The negative construction is a forcing argument over ZFC with GCH. Gödel's relative consistency of GCH and the set-forcing theorem therefore give, for the original statement \(\Phi\),
+\begin{equation}\label{eq:consistency}
+\operatorname{Con}(\mathrm{ZFC})\ \Longrightarrow\
+\operatorname{Con}(\mathrm{ZFC}+\Phi)\ \land\
+\operatorname{Con}(\mathrm{ZFC}+\neg\Phi).
+\end{equation}
+ This recovers the earlier independence conclusion. The argument does not infer the existence of a countable transitive model from consistency.
+
+\section*{Methods and acknowledgments}
+ChatGPT (GPT-6.3 Astra) was used to develop the mathematical arguments, draft the manuscript and perform internal checks. The investigation also drew on the work of Davis and OpenAI Codex~\cite{Davis} on the sum-free avoidance problem. The accompanying Lean development checks the regular-cardinal argument, a structural alternative and several implications from explicit trace hypotheses. It does not formalize the forcing construction or the relative-consistency conclusion. This manuscript has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Davis}
+C. Davis and OpenAI Codex, \href{https://github.com/1337isnot1337/solved-conjectures/issues/950}{Sum-free avoidance: research discussion and partial results}, 2026.
+
+\bibitem{Dominik}
+Dominik-O22, \href{https://github.com/Dominik-O22/erdos949-regular/blob/5af72c59bdfd7ffc9d4456bb90699fb93e0ef9c6/docs/zfc.md}{Regular and singular cases of Erdős Problem 949}, 2026, especially §2.
+
+\bibitem{Erdos}
+P. Erdős, \emph{Problems and results on combinatorial number theory III}, in \emph{Number Theory Day}, Lecture Notes in Mathematics 626, Springer, 1977, pp.~43--72, especially p.~57. See also T. F. Bloom, \href{https://www.erdosproblems.com/949}{Erdős Problem 949}.
+
+\bibitem{Koszmider}
+P. Koszmider, \href{https://intlpress.com/site/pub/files/_fulltext/journals/mrl/2002/0009/0004/MRL-2002-0009-0004-a015.pdf}{Universal matrices and strongly unbounded functions}, \emph{Mathematical Research Letters} 9 (2002), 549--566, especially §3.3.
+
+\bibitem{Neroli}
+Z. Neroli, \href{https://doi.org/10.5281/zenodo.25158089}{Erdős problem: Sum-free sets and the size of the continuum}, Zenodo preprint, 13 December 2026, doi:10.5281/zenodo.25158089, Theorem 6.1, Corollary 8.1 and §§2--5.
+
+\end{thebibliography}
+\end{document}
+
